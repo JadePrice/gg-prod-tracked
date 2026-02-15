@@ -1,0 +1,104 @@
+/**
+ * Panel and alert components.
+ */
+
+.gl-panel,
+.glass-library-panel,
+.ggd-module,
+.gg-glass-panel {
+	position: relative;
+	padding: var(--gl-space-lg);
+	background: var(--gl-panel-bg);
+	border: var(--gl-panel-border);
+	border-radius: var(--gl-radius-lg);
+	box-shadow: var(--gl-panel-shadow);
+	overflow: hidden;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+	.gl-panel,
+	.glass-library-panel,
+	.ggd-module,
+	.gg-glass-panel {
+		-webkit-backdrop-filter: blur(var(--gl-panel-blur)) saturate(110%);
+		backdrop-filter: blur(var(--gl-panel-blur)) saturate(110%);
+	}
+}
+
+.gl-panel::before,
+.glass-library-panel::before,
+.ggd-module::before,
+.gg-glass-panel::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 45%);
+	pointer-events: none;
+}
+
+.gl-panel > *,
+.glass-library-panel > *,
+.ggd-module > *,
+.gg-glass-panel > * {
+	position: relative;
+	z-index: 1;
+}
+
+.gl-panel-solid {
+	background: var(--gl-panel-bg-solid);
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.gl-panel--light {
+	background: rgba(252, 248, 240, 0.82);
+}
+
+.gl-panel--strong {
+	background: rgba(248, 241, 228, 0.94);
+}
+
+.gl-panel-heading {
+	margin-bottom: var(--gl-space-sm);
+	color: var(--gl-text-primary);
+}
+
+.gl-panel-caption {
+	margin: 0;
+	font-size: var(--gl-size-sm);
+	line-height: 1.5;
+	color: var(--gl-text-secondary);
+}
+
+.gl-alert {
+	display: block;
+	padding: var(--gl-space-sm) var(--gl-space-md);
+	border-radius: var(--gl-radius-sm);
+	border: 1px solid transparent;
+	font-size: var(--gl-size-sm);
+	font-weight: 600;
+}
+
+.gl-alert--info {
+	background: rgba(29, 63, 102, 0.08);
+	border-color: rgba(29, 63, 102, 0.24);
+	color: var(--gl-lake-900);
+}
+
+.gl-alert--success {
+	background: rgba(31, 106, 73, 0.1);
+	border-color: rgba(31, 106, 73, 0.26);
+	color: var(--gl-success);
+}
+
+.gl-alert--warning {
+	background: rgba(156, 100, 12, 0.12);
+	border-color: rgba(156, 100, 12, 0.24);
+	color: #6d4608;
+}
+
+.gl-alert--danger {
+	background: rgba(155, 34, 38, 0.1);
+	border-color: rgba(155, 34, 38, 0.26);
+	color: #7d1b23;
+}

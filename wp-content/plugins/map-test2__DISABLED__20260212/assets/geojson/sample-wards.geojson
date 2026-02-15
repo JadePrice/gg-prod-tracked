@@ -1,0 +1,142 @@
+{
+  "type": "FeatureCollection",
+  "name": "Sample District Boundaries",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ward 1",
+        "district_id": "W001",
+        "representative": "Jane Smith",
+        "contact_email": "jane.smith@citycouncil.gov",
+        "contact_phone": "(608) 555-0101",
+        "office_hours": "Monday-Friday 9:00 AM - 5:00 PM",
+        "website": "https://www.citycouncil.gov/ward1",
+        "office_address": "210 Martin Luther King Jr Blvd, Madison, WI 53703",
+        "party_affiliation": "Nonpartisan",
+        "term_start": "2023-04-15",
+        "term_end": "2027-04-15",
+        "population": 12500,
+        "area_sq_mi": 2.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-89.4200, 43.0800],
+            [-89.3800, 43.0800],
+            [-89.3800, 43.0600],
+            [-89.4200, 43.0600],
+            [-89.4200, 43.0800]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ward 2",
+        "district_id": "W002",
+        "representative": "John Doe",
+        "contact_email": "john.doe@citycouncil.gov",
+        "contact_phone": "(608) 555-0102",
+        "office_hours": "Monday-Friday 8:30 AM - 4:30 PM",
+        "website": "https://www.citycouncil.gov/ward2",
+        "office_address": "215 Martin Luther King Jr Blvd, Madison, WI 53703",
+        "party_affiliation": "Nonpartisan",
+        "term_start": "2021-04-15",
+        "term_end": "2025-04-15",
+        "population": 14200,
+        "area_sq_mi": 3.1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-89.3800, 43.0800],
+            [-89.3400, 43.0800],
+            [-89.3400, 43.0600],
+            [-89.3800, 43.0600],
+            [-89.3800, 43.0800]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ward 3",
+        "district_id": "W003",
+        "representative": "Maria Garcia",
+        "contact_email": "maria.garcia@citycouncil.gov",
+        "contact_phone": "(608) 555-0103",
+        "office_hours": "Monday-Thursday 9:00 AM - 6:00 PM",
+        "website": "https://www.citycouncil.gov/ward3",
+        "party_affiliation": "Nonpartisan",
+        "term_start": "2023-04-15",
+        "term_end": "2027-04-15",
+        "population": 11800,
+        "area_sq_mi": 2.7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [-89.4200, 43.0600],
+            [-89.3800, 43.0600],
+            [-89.3800, 43.0400],
+            [-89.4200, 43.0400],
+            [-89.4200, 43.0600]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ward 4 (Multi-Polygon Example)",
+        "district_id": "W004",
+        "representative": "David Chen",
+        "contact_email": "david.chen@citycouncil.gov",
+        "contact_phone": "(608) 555-0104",
+        "office_hours": "Tuesday-Friday 10:00 AM - 5:00 PM",
+        "website": "https://www.citycouncil.gov/ward4",
+        "party_affiliation": "Nonpartisan",
+        "term_start": "2021-04-15",
+        "term_end": "2025-04-15",
+        "population": 13600,
+        "area_sq_mi": 4.2,
+        "notes": "This ward includes non-contiguous areas due to geographic features"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [-89.3800, 43.0600],
+              [-89.3400, 43.0600],
+              [-89.3400, 43.0400],
+              [-89.3800, 43.0400],
+              [-89.3800, 43.0600]
+            ]
+          ],
+          [
+            [
+              [-89.4600, 43.0800],
+              [-89.4400, 43.0800],
+              [-89.4400, 43.0700],
+              [-89.4600, 43.0700],
+              [-89.4600, 43.0800]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

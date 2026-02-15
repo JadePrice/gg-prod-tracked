@@ -1,0 +1,114 @@
+.lc-jurisdiction-feed {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    background: #fff;
+}
+
+.lc-jf-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.lc-jf-title {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.lc-jf-health {
+    font-size: 0.9rem;
+    color: #4a5568;
+}
+
+.lc-jf-health--healthy {
+    color: #2f855a;
+}
+
+.lc-jf-health--degraded,
+.lc-jf-health--stale {
+    color: #b7791f;
+}
+
+.lc-jf-health--failing {
+    color: #c53030;
+}
+
+.lc-jf-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.lc-jf-tab {
+    border: 1px solid #cbd5e0;
+    background: #f7fafc;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.lc-jf-tab.is-active {
+    background: #3182ce;
+    color: #fff;
+    border-color: #3182ce;
+}
+
+.lc-jf-panel {
+    display: none;
+}
+
+.lc-jf-panel.is-active {
+    display: block;
+}
+
+.lc-jf-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.lc-jf-item {
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 1rem;
+    background: #fff;
+}
+
+.lc-jf-item-title {
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.lc-jf-item-meta {
+    font-size: 0.85rem;
+    color: #4a5568;
+    margin-bottom: 0.4rem;
+}
+
+.lc-jf-links a {
+    margin-right: 0.75rem;
+    font-size: 0.85rem;
+    color: #2b6cb0;
+    text-decoration: none;
+}
+
+.lc-jf-links a:hover,
+.lc-jf-links a:focus {
+    text-decoration: underline;
+}
+
+.lc-jf-empty,
+.lc-jf-error {
+    padding: 1rem;
+    border: 1px dashed #cbd5e0;
+    border-radius: 6px;
+    color: #4a5568;
+    background: #f7fafc;
+}

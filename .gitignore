@@ -1,0 +1,13 @@
+# Never track these WP-content landfills
+wp-content/uploads/
+wp-content/cache/
+wp-content/wflogs/
+wp-content/ai1wm-backups/
+wp-content/litespeed/
+
+# Generic junk
+**/.DS_Store
+**/*.log
+**/*.zip
+**/*.tar
+**/*.gz

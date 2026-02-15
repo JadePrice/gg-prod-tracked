@@ -1,0 +1,162 @@
+/**
+ * Form controls, filters, and buttons.
+ */
+
+.gl-field,
+.gg-filter-field,
+.glass-gov-field {
+	display: grid;
+	gap: var(--gl-space-2xs);
+	margin-bottom: var(--gl-space-md);
+}
+
+.gl-label,
+.gg-filter-label,
+.glass-gov-label {
+	display: inline-flex;
+	gap: var(--gl-space-2xs);
+	align-items: center;
+	font-size: var(--gl-size-sm);
+	font-weight: 600;
+	color: var(--gl-text-primary);
+}
+
+.gl-help,
+.gl-form-hint,
+.glass-gov-help {
+	margin: 0;
+	font-size: var(--gl-size-xs);
+	color: var(--gl-text-secondary);
+}
+
+.gl-input,
+.gl-select,
+.gl-textarea,
+.glass-gov-input {
+	width: 100%;
+	padding: var(--gl-input-padding);
+	font-family: var(--gl-font-body);
+	font-size: 1rem;
+	line-height: 1.45;
+	color: var(--gl-text-primary);
+	background: var(--gl-input-bg);
+	border: var(--gl-input-border);
+	border-radius: var(--gl-input-radius);
+	transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.gl-input:focus,
+.gl-select:focus,
+.gl-textarea:focus,
+.glass-gov-input:focus {
+	outline: none;
+	border-color: var(--gl-focus-ring-color);
+	box-shadow: var(--gl-focus-ring);
+}
+
+.gl-textarea {
+	min-height: 8rem;
+	resize: vertical;
+}
+
+.gl-required,
+.glass-gov-required {
+	color: var(--gl-danger);
+}
+
+.gl-error,
+.glass-gov-error {
+	font-size: var(--gl-size-xs);
+	font-weight: 600;
+	color: var(--gl-danger);
+}
+
+.gl-btn,
+.wp-block-button__link,
+.kb-button,
+.glass-gov-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.35rem;
+	padding: 0.66rem 1.1rem;
+	font-family: var(--gl-font-body);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	border-radius: var(--gl-radius-sm);
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gl-btn--primary,
+.wp-block-button.is-style-fill .wp-block-button__link,
+.glass-gov-button {
+	background: var(--gl-lake-800);
+	color: var(--gl-text-on-dark);
+	border-color: var(--gl-lake-800);
+}
+
+.gl-btn--primary:hover,
+.wp-block-button.is-style-fill .wp-block-button__link:hover,
+.glass-gov-button:hover {
+	background: var(--gl-lake-900);
+	border-color: var(--gl-lake-900);
+}
+
+.gl-btn--secondary,
+.wp-block-button.is-style-outline .wp-block-button__link {
+	background: var(--gl-surface-interactive);
+	color: var(--gl-text-primary);
+	border-color: var(--gl-border-strong);
+}
+
+.gl-btn--secondary:hover,
+.wp-block-button.is-style-outline .wp-block-button__link:hover {
+	background: var(--gl-surface-subtle);
+	border-color: var(--gl-lake-800);
+}
+
+.gl-btn--quiet {
+	background: transparent;
+	color: var(--gl-link);
+	border-color: transparent;
+	padding-inline: 0.4rem;
+}
+
+.gl-btn--quiet:hover {
+	color: var(--gl-link-hover);
+	text-decoration: underline;
+}
+
+.gl-filter,
+.gg-filter,
+.glass-gov-form {
+	display: grid;
+	gap: var(--gl-space-sm);
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+	margin-bottom: var(--gl-space-md);
+}
+
+@media (min-width: 760px) {
+	.gl-filter,
+	.gg-filter,
+	.glass-gov-form {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.gl-filter .gl-btn,
+	.gg-filter .gl-btn,
+	.glass-gov-form .glass-gov-button {
+		align-self: end;
+	}
+}
+
+.gl-filter-actions {
+	display: flex;
+	align-items: center;
+	gap: var(--gl-space-sm);
+	flex-wrap: wrap;
+}

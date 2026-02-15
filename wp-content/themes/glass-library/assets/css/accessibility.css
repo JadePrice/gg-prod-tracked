@@ -1,0 +1,241 @@
+/**
+ * Accessibility utilities and preference handling.
+ */
+
+.gl-skip-link {
+	position: absolute;
+	top: -120%;
+	left: var(--gl-space-sm);
+	z-index: 100000;
+	padding: 0.5rem 0.8rem;
+	background: var(--gl-lake-900);
+	color: var(--gl-text-on-dark);
+	font-weight: 700;
+	border-radius: 0 0 var(--gl-radius-sm) var(--gl-radius-sm);
+	text-decoration: none;
+}
+
+.gl-skip-link:focus {
+	top: 0;
+	outline: 3px solid #ffffff;
+	outline-offset: 2px;
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+	outline: var(--gl-focus-outline);
+	outline-offset: var(--gl-focus-offset);
+}
+
+.gl-a11y-toggle {
+	display: flex;
+	justify-content: flex-end;
+	gap: var(--gl-space-xs);
+	padding: var(--gl-space-2xs) var(--gl-space-md);
+	font-size: var(--gl-size-xs);
+}
+
+.gl-a11y-btn {
+	padding: 0.28rem 0.72rem;
+	border-radius: var(--gl-radius-pill);
+	border: 1px solid var(--gl-border-strong);
+	background: var(--gl-surface-subtle);
+	color: var(--gl-text-primary);
+	font-family: var(--gl-font-body);
+	font-size: var(--gl-size-xs);
+	font-weight: 600;
+}
+
+.gl-a11y-btn:hover,
+.gl-a11y-btn:focus-visible {
+	background: var(--gl-surface-page);
+	border-color: var(--gl-focus-ring-color);
+}
+
+.gl-a11y-btn[aria-pressed="true"] {
+	background: var(--gl-lake-800);
+	color: var(--gl-text-on-dark);
+	border-color: var(--gl-lake-800);
+}
+
+/* JS preference classes */
+.gl-reduce-transparency body {
+	background-image: none !important;
+}
+
+.gl-reduce-transparency .gl-panel,
+.gl-reduce-transparency .glass-library-panel,
+.gl-reduce-transparency .ggd-module,
+.gl-reduce-transparency .gg-glass-panel,
+.gl-reduce-transparency .glass-gov-search,
+.gl-reduce-transparency .glass-gov-controls,
+.gl-reduce-transparency .glass-gov-results,
+.gl-reduce-transparency .glass-gov-privacy {
+	background: var(--gl-panel-bg-solid) !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+}
+
+.gl-reduce-transparency .gl-panel::before,
+.gl-reduce-transparency .glass-library-panel::before,
+.gl-reduce-transparency .ggd-module::before,
+.gl-reduce-transparency .gg-glass-panel::before {
+	display: none;
+}
+
+.gl-high-contrast {
+	--gl-text-primary: #000000;
+	--gl-text-secondary: #111111;
+	--gl-text-muted: #333333;
+	--gl-link: #003d7a;
+	--gl-link-hover: #001f40;
+	--gl-surface-page: #ffffff;
+	--gl-surface-subtle: #ffffff;
+	--gl-panel-bg: #ffffff;
+	--gl-panel-bg-solid: #ffffff;
+	--gl-input-bg: #ffffff;
+	--gl-border-soft: #000000;
+	--gl-border-strong: #000000;
+	--gl-shadow-sm: none;
+	--gl-shadow-md: none;
+	--gl-shadow-lg: none;
+}
+
+.gl-high-contrast body {
+	background-image: none !important;
+}
+
+.gl-high-contrast .gl-panel,
+.gl-high-contrast .glass-library-panel,
+.gl-high-contrast .ggd-module,
+.gl-high-contrast .gg-glass-panel {
+	border: 2px solid #000000;
+	backdrop-filter: none;
+	-webkit-backdrop-filter: none;
+}
+
+.gl-high-contrast .gl-panel::before,
+.gl-high-contrast .glass-library-panel::before,
+.gl-high-contrast .ggd-module::before,
+.gl-high-contrast .gg-glass-panel::before {
+	display: none;
+}
+
+/* Motion and transparency media preferences */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	body {
+		background-image: none !important;
+	}
+
+	.gl-panel,
+	.glass-library-panel,
+	.ggd-module,
+	.gg-glass-panel,
+	.glass-gov-search,
+	.glass-gov-controls,
+	.glass-gov-results,
+	.glass-gov-privacy {
+		background: var(--gl-panel-bg-solid) !important;
+		backdrop-filter: none !important;
+		-webkit-backdrop-filter: none !important;
+	}
+}
+
+@media (prefers-contrast: more) {
+	:root {
+		--gl-border-soft: rgba(0, 0, 0, 0.7);
+		--gl-border-strong: rgba(0, 0, 0, 0.95);
+	}
+
+	.gl-panel,
+	.glass-library-panel,
+	.ggd-module,
+	.gg-glass-panel,
+	.ggd-table,
+	.entry-content table {
+		border-width: 2px;
+	}
+}
+
+@media (forced-colors: active) {
+	.gl-skip-link,
+	.gl-a11y-btn,
+	.glass-gov-skip-link {
+		forced-color-adjust: auto;
+	}
+
+	.gl-panel,
+	.glass-library-panel,
+	.ggd-module,
+	.gg-glass-panel,
+	.ggd-table,
+	.entry-content table {
+		forced-color-adjust: none;
+		background: Canvas;
+		color: CanvasText;
+		border: 2px solid CanvasText;
+	}
+}
+
+@media print {
+	.gl-a11y-toggle,
+	.gl-skip-link,
+	.glass-gov-skip-link,
+	.ggfc-modal-overlay {
+		display: none !important;
+	}
+
+	body {
+		background: #ffffff !important;
+		color: #000000 !important;
+		font-size: 11pt;
+	}
+
+	.gl-panel,
+	.glass-library-panel,
+	.ggd-module,
+	.gg-glass-panel,
+	.glass-gov-search,
+	.glass-gov-controls,
+	.glass-gov-results,
+	.glass-gov-privacy {
+		background: #ffffff !important;
+		border: 1px solid #444 !important;
+		box-shadow: none !important;
+		backdrop-filter: none !important;
+		-webkit-backdrop-filter: none !important;
+	}
+
+	.ggd-table,
+	.entry-content table {
+		page-break-inside: avoid;
+		border-collapse: collapse;
+	}
+
+	.ggd-table th,
+	.ggd-table td,
+	.entry-content table th,
+	.entry-content table td {
+		border: 1px solid #444 !important;
+		padding: 0.35rem;
+	}
+
+	a,
+	a:visited {
+		color: #000 !important;
+		text-decoration: underline;
+	}
+}

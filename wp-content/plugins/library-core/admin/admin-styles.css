@@ -1,0 +1,287 @@
+/**
+ * Library Core Admin Styles
+ * File: admin/admin-styles.css
+ */
+
+/* Main wrapper */
+.library-admin-wrap {
+	max-width: 1200px;
+}
+
+/* Section spacing */
+.library-stats-section,
+.library-ingestion-section,
+.library-log-section {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	padding: 1.5rem;
+	margin: 1.5rem 0;
+}
+
+.library-stats-section h2,
+.library-ingestion-section h2,
+.library-log-section h2 {
+	margin-top: 0;
+	margin-bottom: 1rem;
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+/* Stats card */
+.library-stat-card {
+	display: inline-block;
+	padding: 1.5rem 2rem;
+	background: #f6f7f7;
+	border-left: 4px solid #2271b1;
+	border-radius: 4px;
+}
+
+.library-stat-number {
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: #2271b1;
+	line-height: 1;
+	margin-bottom: 0.5rem;
+}
+
+.library-stat-label {
+	font-size: 0.875rem;
+	color: #50575e;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+/* Ingestion section */
+.library-ingestion-section p {
+	color: #50575e;
+	margin-bottom: 1rem;
+}
+
+.library-trigger-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: 0.9375rem;
+	padding: 0.5rem 1rem;
+}
+
+.library-trigger-btn .dashicons {
+	font-size: 1.125rem;
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+/* Log section */
+.library-log-empty {
+	color: #646970;
+	font-style: italic;
+	padding: 2rem;
+	text-align: center;
+	background: #f6f7f7;
+	border-radius: 4px;
+}
+
+.library-log-table-wrap {
+	overflow-x: auto;
+	margin-top: 1rem;
+}
+
+.library-log-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.875rem;
+}
+
+.library-log-table thead {
+	background: #f6f7f7;
+}
+
+.library-log-table th {
+	padding: 0.75rem 1rem;
+	text-align: left;
+	font-weight: 600;
+	color: #1d2327;
+	border-bottom: 2px solid #c3c4c7;
+	white-space: nowrap;
+}
+
+.library-log-table td {
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid #dcdcde;
+	vertical-align: top;
+}
+
+.library-log-row:hover {
+	background: #f6f7f7;
+}
+
+/* Log type badges */
+.library-log-badge {
+	display: inline-block;
+	padding: 0.25rem 0.625rem;
+	border-radius: 3px;
+	font-size: 0.75rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+.library-log-badge-info {
+	background: #d5e5f5;
+	color: #135e96;
+}
+
+.library-log-badge-success {
+	background: #d5e5d7;
+	color: #1e4620;
+}
+
+.library-log-badge-warning {
+	background: #f9e5d1;
+	color: #8a4b00;
+}
+
+.library-log-badge-error {
+	background: #f8d7da;
+	color: #8a1f11;
+}
+
+/* Log columns */
+.library-log-time {
+	color: #646970;
+	white-space: nowrap;
+	font-family: 'Courier New', monospace;
+	font-size: 0.8125rem;
+}
+
+.library-log-message {
+	min-width: 250px;
+	max-width: 500px;
+	word-wrap: break-word;
+}
+
+.library-log-no-details {
+	color: #c3c4c7;
+}
+
+/* Details disclosure */
+.library-log-details details {
+	cursor: pointer;
+}
+
+.library-log-details summary {
+	color: #2271b1;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	padding: 0.25rem 0;
+	user-select: none;
+}
+
+.library-log-details summary:hover {
+	color: #135e96;
+	text-decoration: underline;
+}
+
+.library-log-details pre {
+	margin-top: 0.5rem;
+	padding: 0.75rem;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 3px;
+	font-size: 0.75rem;
+	font-family: 'Courier New', monospace;
+	overflow-x: auto;
+	max-width: 100%;
+	color: #1d2327;
+	white-space: pre-wrap;
+	word-wrap: break-word;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+	.library-stats-section,
+	.library-ingestion-section,
+	.library-log-section {
+		padding: 1rem;
+	}
+	
+	.library-stat-card {
+		padding: 1rem 1.5rem;
+	}
+	
+	.library-stat-number {
+		font-size: 2rem;
+	}
+	
+	.library-log-table {
+		font-size: 0.8125rem;
+	}
+	
+	.library-log-table th,
+	.library-log-table td {
+		padding: 0.5rem;
+	}
+	
+	/* Stack table on small screens */
+	.library-log-table thead {
+		display: none;
+	}
+	
+	.library-log-table,
+	.library-log-table tbody,
+	.library-log-table tr,
+	.library-log-table td {
+		display: block;
+		width: 100%;
+	}
+	
+	.library-log-row {
+		margin-bottom: 1rem;
+		border: 1px solid #dcdcde;
+		border-radius: 4px;
+		overflow: hidden;
+	}
+	
+	.library-log-table td {
+		border-bottom: 1px solid #f0f0f1;
+		position: relative;
+		padding-left: 40%;
+	}
+	
+	.library-log-table td:before {
+		content: attr(data-label);
+		position: absolute;
+		left: 0.5rem;
+		width: 35%;
+		font-weight: 600;
+		color: #1d2327;
+	}
+	
+	.library-log-time:before {
+		content: "Time: ";
+	}
+	
+	.library-log-type:before {
+		content: "Type: ";
+	}
+	
+	.library-log-message:before {
+		content: "Message: ";
+	}
+	
+	.library-log-details:before {
+		content: "Details: ";
+	}
+}
+
+.library-legistar-section textarea {
+    min-height: 100px;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.library-legistar-section button {
+    margin-top: 0.5rem;
+}

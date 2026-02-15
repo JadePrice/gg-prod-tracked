@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Lookup - Glass Government v2.2</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="anonymous">
+
+    <!-- Glass Government CSS -->
+    <link rel="stylesheet" href="district-lookup-v2.2.css">
+</head>
+<body>
+
+<!--
+  GlassGovernment District Lookup v2.2 - Production HTML
+  Semantic, accessible markup
+
+  CONTRACTS:
+  - Visibility controlled via [hidden] attribute, NOT classes
+  - All state changes must update native attributes (hidden, disabled, aria-busy)
+  - No CSS-only state representation
+  - Progressive enhancement: works without JS (shows noscript)
+  - Map container has min-height, not fixed height
+-->
+
+<main class="glass-gov-district-lookup">
+
+    <!-- Skip link: absolute positioned, visible on focus -->
+    <a href="#glass-gov-map" class="glass-gov-skip-link">Skip to map</a>
+
+    <!-- Search Section -->
+    <section class="glass-gov-search">
+        <h1 class="glass-gov-section-heading">Find Your Districts</h1>
+
+        <form
+            class="glass-gov-form"
+            id="addressForm"
+            novalidate
+        >
+            <div class="glass-gov-field">
+                <label for="addressInput" class="glass-gov-label">
+                    Street Address
+                    <abbr class="glass-gov-required" title="required" aria-label="required">*</abbr>
+                </label>
+                <input
+                    type="text"
+                    id="addressInput"
+                    name="address"
+                    class="glass-gov-input"
+                    placeholder="123 Main St, Madison, WI 53703"
+                    autocomplete="street-address"
+                    required
+                    aria-required="true"
+                    aria-describedby="addressHelp"
+                />
+                <small id="addressHelp" class="glass-gov-help">
+                    Include city, state, and ZIP code for best results
+                </small>
+            </div>
+
+            <button
+                type="submit"
+                id="searchButton"
+                class="glass-gov-button glass-gov-button--primary"
+            >
+                Find My Districts
+            </button>
+        </form>
+
+        <!-- Status: visible when text content present, hidden when empty -->
+        <div
+            id="statusMessage"
+            class="glass-gov-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            hidden
+        ></div>
+    </section>
+
+    <!-- Layer Controls -->
+    <section class="glass-gov-controls">
+        <h2 class="glass-gov-section-heading">District Layers</h2>
+        <p class="glass-gov-description">
+            Toggle layers on or off. Only visible layers are searched.
+        </p>
+
+        <div id="layerToggles" class="glass-gov-toggles">
+            <!-- JS inserts checkboxes here -->
+            <noscript>
+                <p class="glass-gov-error">JavaScript is required to display district layers.</p>
+            </noscript>
+        </div>
+    </section>
+
+    <!-- Map Container -->
+    <div class="glass-gov-map-wrapper">
+        <h2 class="visually-hidden">Interactive Map</h2>
+        <div
+            id="glass-gov-map"
+            class="glass-gov-map"
+            role="application"
+            aria-label="District boundaries map. Use arrow keys to pan, plus and minus to zoom."
+            tabindex="0"
+        >
+            <!-- Leaflet initializes here -->
+            <noscript>
+                <div class="glass-gov-map-fallback">
+                    <p><strong>JavaScript Required</strong></p>
+                    <p>This interactive map requires JavaScript. Please enable JavaScript in your browser.</p>
+                </div>
+            </noscript>
+        </div>
+    </div>
+
+    <!-- Results Panel: hidden by default, JS removes [hidden] when results exist -->
+    <section
+        id="resultsPanel"
+        class="glass-gov-results"
+        aria-labelledby="resultsHeading"
+        tabindex="-1"
+        hidden
+    >
+        <h2 id="resultsHeading" class="glass-gov-section-heading">Your Districts</h2>
+        <p class="glass-gov-description">
+            Based on your address, you are represented by:
+        </p>
+
+        <ul id="districtList" class="glass-gov-district-list">
+            <!-- JS inserts <li class="glass-gov-district-item"> here -->
+        </ul>
+    </section>
+
+    <!-- Privacy Notice -->
+    <aside class="glass-gov-privacy">
+        <h3 class="glass-gov-privacy-heading">
+            <svg class="glass-gov-icon" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16">
+                <path d="M8 1L3 3v4c0 3.5 2.4 6.3 5 7 2.6-.7 5-3.5 5-7V3l-5-2z" fill="currentColor"/>
+            </svg>
+            Privacy First
+        </h3>
+        <p>
+            Your address is geocoded via
+            <a href="https://nominatim.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap Nominatim</a>.
+            We do not store, log, or transmit your address to our servers.
+            All district matching happens in your browser.
+        </p>
+    </aside>
+
+</main>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin="anonymous"></script>
+
+<!-- Glass Government JS -->
+<script src="district-lookup-v2.2.js"></script>
+
+<!-- Address Autocomplete -->
+<script src="address-autocomplete.js"></script>
+
+<!-- Initialize with test configuration -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize district lookup with Wisconsin test data
+    const lookup = new DistrictLookup({
+        // Map centered on Madison, WI
+        defaultCenter: [43.0731, -89.4012],
+        defaultZoom: 11,
+
+        // Nominatim requires email for production use
+        geocodeEmail: 'info@glassgovernment.org',
+
+        // District layers - adjust paths as needed
+        districts: [
+            {
+                id: 'alder',
+                name: 'Madison Alders',
+                url: 'alder.geojson',
+                visible: true
+            },
+            {
+                id: 'assembly',
+                name: 'WI State Assembly',
+                url: 'assembly.geojson',
+                visible: true
+            },
+            {
+                id: 'senate',
+                name: 'WI State Senate',
+                url: 'senate.geojson',
+                visible: true
+            }
+        ],
+
+        // Layer colors (WCAG AA compliant)
+        layerColors: {
+            alder: '#2563eb',      // Blue
+            assembly: '#dc2626',   // Red
+            senate: '#16a34a',     // Green
+            supervisor: '#9333ea', // Purple
+            ward: '#ea580c',       // Orange
+            default: '#64748b'     // Gray
+        },
+
+        // Logging level: 'error', 'warn', 'info', 'debug'
+        logLevel: 'info',
+
+        // Callbacks
+        onDistrictsFound: function(districts, coords, address) {
+            console.log('Found districts:', districts);
+        },
+        onError: function(context, error) {
+            console.error('Error:', context, error);
+        }
+    });
+
+    // Expose for debugging
+    window.glassGovLookup = lookup;
+
+    // Initialize address autocomplete
+    const autocomplete = new AddressAutocomplete({
+        inputId: 'addressInput',
+        containerClass: 'glass-gov-field',
+        // Restrict to Wisconsin area
+        locationBias: {
+            lat: 43.0731,
+            lng: -89.4012
+        },
+        // Trigger search on selection
+        onSelect: function(suggestion) {
+            // Auto-trigger the search when user selects an address
+            const searchButton = document.getElementById('searchButton');
+            if (searchButton) {
+                searchButton.click();
+            }
+        }
+    });
+
+    // Expose autocomplete for debugging
+    window.glassGovAutocomplete = autocomplete;
+});
+</script>
+
+</body>
+</html>

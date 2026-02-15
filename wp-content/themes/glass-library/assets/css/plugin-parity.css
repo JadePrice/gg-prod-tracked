@@ -1,0 +1,148 @@
+/**
+ * Theme-side plugin parity.
+ * Scope overrides to plugin containers; do not redefine plugin behavior.
+ */
+
+/* gg-fullcalendar token remap */
+body .gg-fullcalendar,
+body .gg-glass-panel,
+body .ggfc-modal {
+	--gg-surface-glass: var(--gl-panel-bg);
+	--gg-surface-glass-2: rgba(255, 255, 255, 0.58);
+	--gg-surface-overlay: rgba(28, 37, 48, 0.68);
+	--gg-border-glass: var(--gl-border-soft);
+	--gg-border-glass-strong: var(--gl-border-strong);
+	--gg-text-primary: var(--gl-text-primary);
+	--gg-text-muted: var(--gl-text-secondary);
+	--gg-text-on-accent: var(--gl-text-on-dark);
+	--gg-accent-primary: var(--gl-lake-800);
+	--gg-focus-outline: var(--gl-focus-outline);
+	--gg-blur-amount: var(--gl-panel-blur);
+	--gg-shadow-depth: var(--gl-shadow-md);
+	font-family: var(--gl-font-body);
+	color: var(--gl-text-primary);
+}
+
+body .gg-fullcalendar .fc .fc-toolbar-title {
+	font-family: var(--gl-font-heading);
+	font-weight: 700;
+	color: var(--gl-text-primary);
+}
+
+body .gg-fullcalendar .fc .fc-button {
+	border-color: var(--gl-border-strong);
+	color: var(--gl-text-primary);
+}
+
+body .gg-fullcalendar .fc .fc-button:focus,
+body .gg-fullcalendar .fc .fc-button:focus-visible {
+	box-shadow: var(--gl-focus-ring) !important;
+}
+
+body .gg-fullcalendar .fc-event {
+	font-weight: 600;
+}
+
+body .ggfc-modal-link {
+	background: var(--gl-lake-800);
+	color: var(--gl-text-on-dark);
+}
+
+body .ggfc-modal-link:hover,
+body .ggfc-modal-link:focus-visible {
+	background: var(--gl-lake-900);
+	color: var(--gl-text-on-dark);
+}
+
+/* district-maps token remap */
+body .glass-gov-district-lookup,
+body .glass-gov-district-lookup .glass-gov-map,
+body .glass-gov-district-lookup .glass-gov-status {
+	--gg-surface-glass: var(--gl-panel-bg);
+	--gg-surface-glass-dark: #223344;
+	--gg-border-glass: var(--gl-border-soft);
+	--gg-border-glass-dark: var(--gl-border-strong);
+	--gg-text-primary: var(--gl-text-primary);
+	--gg-text-muted: var(--gl-text-muted);
+	--gg-text-on-dark: var(--gl-text-on-dark);
+	--gg-accent: var(--gl-lake-800);
+	--gg-accent-hover: var(--gl-lake-900);
+	--gg-focus-ring: var(--gl-focus-ring);
+	--gg-error: var(--gl-danger);
+	--gg-success: var(--gl-success);
+	--gg-blur: blur(var(--gl-panel-blur));
+	--gg-shadow-glass: var(--gl-shadow-md);
+	--gg-space-md: var(--gl-space-lg);
+	--gg-radius-lg: var(--gl-radius-lg);
+	--gg-radius-md: var(--gl-radius-sm);
+}
+
+body .glass-gov-district-lookup {
+	font-family: var(--gl-font-body);
+	margin: var(--gl-space-lg) auto;
+	padding-inline: var(--gl-space-sm);
+}
+
+body .glass-gov-search,
+body .glass-gov-controls,
+body .glass-gov-results,
+body .glass-gov-privacy {
+	color: var(--gl-text-primary);
+}
+
+body .glass-gov-section-heading {
+	font-family: var(--gl-font-heading);
+	font-size: var(--gl-size-lg);
+	line-height: 1.3;
+}
+
+body .glass-gov-description,
+body .glass-gov-help,
+body .glass-gov-privacy p {
+	color: var(--gl-text-secondary);
+}
+
+body .glass-gov-button {
+	border: 1px solid var(--gl-lake-800);
+}
+
+body .glass-gov-button:focus,
+body .glass-gov-button:focus-visible,
+body .glass-gov-input:focus {
+	outline: none;
+	box-shadow: var(--gl-focus-ring);
+}
+
+body .glass-gov-toggle {
+	font-size: var(--gl-size-sm);
+	color: var(--gl-text-primary);
+}
+
+body .glass-gov-district-item {
+	background: rgba(252, 248, 240, 0.78);
+	border-left-color: var(--gl-lake-800);
+}
+
+body .glass-gov-skip-link {
+	background: var(--gl-lake-800);
+	border-radius: var(--gl-radius-sm);
+}
+
+body .glass-gov-skip-link:focus {
+	top: 0.5rem;
+	outline: 3px solid #ffffff;
+	outline-offset: 2px;
+}
+
+/* Shared status and table typography across plugins */
+body .ggfc-sr-status,
+body .glass-gov-status,
+body .ggd-source-attribution {
+	font-family: var(--gl-font-body);
+}
+
+@media (max-width: 860px) {
+	body .glass-gov-map-wrapper {
+		height: 380px;
+	}
+}

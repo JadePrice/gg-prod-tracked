@@ -1,0 +1,163 @@
+/* =========================================================
+   Glass Government: Accessible "Glassy" Design Tokens + Utilities
+   Principles:
+   - Blur is decoration, tint is contrast.
+   - Glass is a component, not a global background.
+   - Text gets stable surfaces; accents avoid becoming body text.
+   - Respect prefers-reduced-transparency / prefers-contrast / prefers-reduced-motion.
+   ========================================================= */
+
+:root{
+  /* Core palette */
+  --gg-bg: #0b0f14;
+  --gg-text: #f2f5f7;
+  --gg-muted: rgba(242,245,247,0.78);
+
+  /* Glass recipe (works even without blur) */
+  --gg-glass-tint: rgba(10,14,20,0.68);
+  --gg-glass-sheen-1: rgba(255,255,255,0.12);
+  --gg-glass-sheen-2: rgba(255,255,255,0.05);
+  --gg-glass-border: rgba(255,255,255,0.18);
+
+  /* Accent */
+  --gg-accent: #ff3b3b;
+
+  /* Shadows */
+  --gg-shadow-soft: 0 10px 28px rgba(0,0,0,0.45);
+  --gg-shadow-glow: 0 0 0 2px rgba(255,59,59,0.18);
+
+  /* Sizing */
+  --gg-radius: 14px;
+}
+
+/* ---------------------------------------------------------
+   Base improvements (minimal, theme-safe)
+--------------------------------------------------------- */
+
+.gg-glass-theme{
+  color: var(--gg-text);
+}
+
+/* Make focus visible site-wide (Kadence sometimes leaves you guessing). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible{
+  outline: 3px solid var(--gg-accent);
+  outline-offset: 2px;
+}
+
+/* Reduce motion: keep things calm if user requests it. */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------------------------------------------------------
+   Core glass utilities
+--------------------------------------------------------- */
+
+/* Apply to any block/container that should look like frosted glass. */
+.gg-glass{
+  background:
+    linear-gradient(to bottom right, var(--gg-glass-sheen-1), var(--gg-glass-sheen-2)),
+    var(--gg-glass-tint);
+  border: 1px solid var(--gg-glass-border);
+  border-radius: var(--gg-radius);
+  box-shadow: var(--gg-shadow-soft);
+}
+
+/* Blur only when supported. The tint carries contrast even without blur. */
+@supports (backdrop-filter: blur(10px)){
+  .gg-glass{
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Dense text should sit on an even more stable surface inside glass. */
+.gg-text-surface{
+  background: rgba(10,14,20,0.80);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: calc(var(--gg-radius) - 2px);
+  padding: 0.75rem 1rem;
+}
+
+/* A scrim for busy image/video heroes. Put this on the hero section. */
+.gg-scrim{
+  position: relative;
+}
+.gg-scrim::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,0.45);
+  pointer-events:none;
+}
+.gg-scrim > *{ position: relative; }
+
+/* Accent helpers (use sparingly; avoid making body text the accent color). */
+.gg-accent-border{ border-color: rgba(255,59,59,0.55) !important; }
+.gg-accent-text{ color: var(--gg-accent) !important; }
+
+/* ---------------------------------------------------------
+   Kadence-friendly targeted polish (conservative selectors)
+   These are OPTIONAL and should not wreck layouts.
+--------------------------------------------------------- */
+
+/* Glassy site header (works best with Kadence Transparent Header enabled). */
+.site-header .site-header-inner{
+  background: none;
+}
+.site-header.gg-glass-header .site-header-inner{
+  background:
+    linear-gradient(to bottom right, rgba(255,255,255,0.10), rgba(255,255,255,0.04)),
+    rgba(10,14,20,0.55);
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+@supports (backdrop-filter: blur(10px)){
+  .site-header.gg-glass-header .site-header-inner{
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* If you add class "gg-glass-buttons" to a container, its buttons get a glass style. */
+.gg-glass-buttons :where(button, .button, input[type="submit"], input[type="button"]){
+  background:
+    linear-gradient(to bottom right, rgba(255,255,255,0.10), rgba(255,255,255,0.04)),
+    rgba(10,14,20,0.60);
+  border: 1px solid rgba(255,255,255,0.20);
+  border-radius: calc(var(--gg-radius) - 4px);
+  color: var(--gg-text);
+}
+.gg-glass-buttons :where(button, .button, input[type="submit"], input[type="button"]):hover{
+  background:
+    linear-gradient(to bottom right, rgba(255,255,255,0.14), rgba(255,255,255,0.06)),
+    rgba(10,14,20,0.55);
+}
+
+/* ---------------------------------------------------------
+   Accessibility preferences
+--------------------------------------------------------- */
+
+/* Reduce transparency: swap to near-solid surfaces. */
+@media (prefers-reduced-transparency: reduce){
+  .gg-glass{
+    background: rgba(10,14,20,0.92);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .gg-text-surface{
+    background: rgba(10,14,20,0.94);
+  }
+}
+
+/* More contrast: strengthen borders and slightly darken surfaces. */
+@media (prefers-contrast: more){
+  .gg-glass{
+    background:
+      linear-gradient(to bottom right, rgba(255,255,255,0.16), rgba(255,255,255,0.08)),
+      rgba(10,14,20,0.82);
+    border-color: rgba(255,255,255,0.32);
+  }
+  .gg-text-surface{
+    border-color: rgba(255,255,255,0.22);
+  }
+}

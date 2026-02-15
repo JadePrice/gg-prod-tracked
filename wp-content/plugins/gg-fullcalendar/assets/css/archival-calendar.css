@@ -1,0 +1,145 @@
+/* GG FullCalendar — Archival Theme
+   Look: Paper + Dark Ink + Grid Forward
+   Vibes: Library checkout card / Community center wall calendar
+   Accessibility: WCAG 2.1 AA
+*/
+
+.ggfc-theme-archival {
+    --gg-archival-bg: #fffcf5;
+    --gg-archival-ink: #1a1a1a;
+    --gg-archival-rule: #d1d1d1;
+    --gg-archival-accent: #3a5a7a;
+    --gg-archival-focus: #2196f3;
+    --ggfc-font-header: var(--gg-font-header, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji");
+    --ggfc-font-body: var(--gg-font-body, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji");
+    --ggfc-font-mono: var(--gg-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    
+    background: var(--gg-archival-bg);
+    color: var(--gg-archival-ink);
+    font-family: var(--ggfc-font-body);
+    padding: 1.5rem;
+    border: 1px solid var(--gg-archival-rule);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* Typography Overrides */
+.ggfc-theme-archival .fc-toolbar-title,
+.ggfc-theme-archival .fc-col-header-cell-cushion,
+.ggfc-theme-archival .fc .fc-button,
+.ggfc-theme-archival .ggfc-event-source-label {
+    font-family: var(--ggfc-font-header);
+}
+
+.ggfc-theme-archival .fc-toolbar-title {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gg-archival-ink) !important;
+}
+
+.ggfc-theme-archival .fc-col-header-cell-cushion {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+/* Grid & Layout */
+.ggfc-theme-archival .fc {
+    --fc-border-color: var(--gg-archival-rule);
+    --fc-daygrid-event-dot-width: 5px;
+    --fc-list-event-dot-width: 8px;
+    --fc-button-bg-color: #f0f0f0;
+    --fc-button-border-color: var(--gg-archival-rule);
+    --fc-button-hover-bg-color: #e5e5e5;
+    --fc-button-active-bg-color: #dadada;
+    --fc-button-text-color: var(--gg-archival-ink);
+    --fc-today-bg-color: rgba(0, 0, 0, 0.03);
+}
+
+.ggfc-theme-archival .fc-scrollgrid {
+    border-width: 1px;
+}
+
+.ggfc-theme-archival .fc-daygrid-day-frame {
+    padding: 4px;
+}
+
+/* Events Styling */
+.ggfc-theme-archival .fc-event {
+    font-family: var(--ggfc-font-body);
+    background: transparent !important;
+    border: 1px solid var(--gg-archival-rule) !important;
+    border-left: 3px solid var(--gg-archival-accent) !important;
+    color: var(--gg-archival-ink) !important;
+    border-radius: 0 !important;
+    padding: 2px 4px !important;
+    font-size: 0.85rem !important;
+    margin-bottom: 2px !important;
+    box-shadow: none !important;
+}
+
+.ggfc-theme-archival .ggfc-event-title-label {
+    font-family: var(--ggfc-font-body);
+}
+
+.ggfc-theme-archival .fc-event:hover {
+    background: rgba(0, 0, 0, 0.05) !important;
+    text-decoration: underline;
+}
+
+.ggfc-theme-archival .fc-event:focus {
+    outline: 2px solid var(--gg-archival-focus) !important;
+    outline-offset: 1px;
+}
+
+/* Source-based subtlety */
+.ggfc-theme-archival .fc-event.ggfc-source-legistar { border-left-color: #5a7a9a !important; }
+.ggfc-theme-archival .fc-event.ggfc-source-muckrock { border-left-color: #8a6a4a !important; }
+.ggfc-theme-archival .fc-event.ggfc-source-datagov { border-left-color: #4a8a6a !important; }
+
+/* Buttons */
+.ggfc-theme-archival .fc .fc-button {
+    border-radius: 2px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.ggfc-modal-theme-archival {
+    --ggfc-font-header: var(--gg-font-header, "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji");
+    --ggfc-font-body: var(--gg-font-body, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji");
+    --ggfc-font-mono: var(--gg-font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+}
+
+.ggfc-modal-theme-archival .ggfc-modal-title,
+.ggfc-modal-theme-archival .ggfc-modal-source,
+.ggfc-modal-theme-archival .ggfc-modal-meta strong {
+    font-family: var(--ggfc-font-header);
+}
+
+.ggfc-modal-theme-archival .ggfc-modal-body,
+.ggfc-modal-theme-archival .ggfc-modal-description,
+.ggfc-modal-theme-archival .ggfc-modal-meta {
+    font-family: var(--ggfc-font-body);
+}
+
+.ggfc-modal-theme-archival .ggfc-hash-value {
+    font-family: var(--ggfc-font-mono);
+}
+
+/* Modal compatibility (if themed) */
+.ggfc-modal-theme-archival.ggfc-modal-has-card {
+    background: #fffcf5;
+    padding: 0;
+    border: 1px solid #d1d1d1;
+    border-radius: 0;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .ggfc-theme-archival * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

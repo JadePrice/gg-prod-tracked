@@ -1,0 +1,146 @@
+.ggd-module {
+    margin: 1.5rem 0;
+    color: #1f2933;
+}
+
+.ggd-module-title {
+    margin: 0 0 0.75rem;
+    color: #102a43;
+}
+
+.ggd-summary {
+    margin: 0 0 0.75rem;
+    color: #334e68;
+}
+
+.ggd-status-card {
+    margin: 0 0 0.9rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #d6c7ad;
+    background: #f9f4ea;
+    color: #1f2933;
+}
+
+.ggd-status-title {
+    margin: 0 0 0.35rem;
+    font-size: 1rem;
+    color: #102a43;
+}
+
+.ggd-status-line,
+.ggd-status-empty {
+    margin: 0.2rem 0;
+    color: #1f2933;
+}
+
+.ggd-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #d6c7ad;
+    background: #fffdf8;
+    color: #1f2933;
+}
+
+.ggd-table caption {
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #334e68;
+}
+
+.ggd-table th,
+.ggd-table td {
+    border: 1px solid #d6c7ad;
+    padding: 0.5rem 0.625rem;
+    vertical-align: top;
+    color: #1f2933;
+}
+
+.ggd-table thead th {
+    background: #f4ebdc;
+    color: #102a43;
+}
+
+.ggd-module a {
+    color: #0a4f7a;
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+}
+
+.ggd-module a:hover,
+.ggd-module a:active {
+    color: #083954;
+}
+
+.ggd-module code {
+    display: inline-block;
+    background: #f7f0e1;
+    color: #102a43;
+    border: 1px solid #d6c7ad;
+    border-radius: 3px;
+    padding: 0.05rem 0.3rem;
+    font-size: 0.92em;
+}
+
+.ggd-subtext {
+    margin-top: 0.25rem;
+    font-size: 0.85em;
+    color: #4b5563;
+}
+
+.ggd-meta,
+.ggd-source-attribution {
+    margin: 0.5rem 0 0;
+    font-size: 0.9em;
+    color: #1f2937;
+}
+
+.ggd-module a:focus,
+.ggd-module a:focus-visible {
+    outline: 3px solid #0a63a8;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.ggd-error {
+    margin: 0 0 0.75rem;
+    color: #8b1a1a;
+    font-weight: 600;
+}
+
+.ggd-muted {
+    color: #6b7280;
+}
+
+.ggd-bucket {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.86em;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+
+.ggd-bucket-fresh {
+    background: #e7f5ec;
+    color: #135b2a;
+    border-color: #9fd4b1;
+}
+
+.ggd-bucket-aging {
+    background: #fff6df;
+    color: #6b4e00;
+    border-color: #f0cf72;
+}
+
+.ggd-bucket-stale {
+    background: #fdecec;
+    color: #7f1d1d;
+    border-color: #e7a3a3;
+}
+
+.ggd-bucket-unknown {
+    background: #eef2f7;
+    color: #374151;
+    border-color: #b8c4d3;
+}

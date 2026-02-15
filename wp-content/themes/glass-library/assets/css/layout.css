@@ -1,0 +1,126 @@
+/**
+ * Layout and dashboard composition helpers.
+ */
+
+.gl-container {
+	width: min(100% - (2 * var(--gl-space-md)), var(--gl-wide-max));
+	margin-inline: auto;
+}
+
+.gl-reading-width {
+	max-width: var(--gl-content-max);
+}
+
+.gl-section {
+	padding-block: var(--gl-space-2xl);
+}
+
+.gl-section + .gl-section {
+	padding-top: 0;
+}
+
+.gl-stack > * + * {
+	margin-top: var(--gl-space-md);
+}
+
+.gl-stack--lg > * + * {
+	margin-top: var(--gl-space-xl);
+}
+
+.gl-cluster {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--gl-space-sm);
+}
+
+.gl-grid {
+	display: grid;
+	gap: var(--gl-space-lg);
+	grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 740px) {
+	.gl-grid--2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 980px) {
+	.gl-grid--3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* Dashboard layout patterns */
+.gl-dashboard {
+	display: grid;
+	gap: var(--gl-space-xl);
+	margin-block: var(--gl-space-xl);
+}
+
+.gl-dashboard-snapshot-row {
+	display: grid;
+	gap: var(--gl-space-md);
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.gl-dashboard-snapshot-card {
+	padding: var(--gl-space-md);
+	border-radius: var(--gl-radius-md);
+	background: var(--gl-panel-bg-solid);
+	border: 1px solid var(--gl-border-soft);
+	box-shadow: var(--gl-shadow-sm);
+}
+
+.gl-dashboard-snapshot-value {
+	display: block;
+	margin-top: var(--gl-space-2xs);
+	font-family: var(--gl-font-heading);
+	font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.7rem);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.gl-dashboard-module {
+	display: grid;
+	gap: var(--gl-space-md);
+}
+
+.gl-dashboard-module-header {
+	display: grid;
+	gap: var(--gl-space-2xs);
+}
+
+.gl-dashboard-module-caption {
+	margin: 0;
+	font-size: var(--gl-size-sm);
+	color: var(--gl-text-secondary);
+}
+
+.gl-dashboard-module-attribution {
+	margin: 0;
+	font-size: var(--gl-size-xs);
+	color: var(--gl-text-muted);
+}
+
+.gl-dashboard-chart-table {
+	display: grid;
+	gap: var(--gl-space-md);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 1040px) {
+	.gl-dashboard-chart-table {
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+		align-items: start;
+	}
+}
+
+.gl-dashboard-chart {
+	min-height: 240px;
+}
+
+.gl-dashboard-table {
+	overflow-x: auto;
+}

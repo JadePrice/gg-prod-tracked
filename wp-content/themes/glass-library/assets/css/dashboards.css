@@ -1,0 +1,135 @@
+/**
+ * Dashboard-specific reusable styling.
+ */
+
+body .ggd-module {
+	margin: var(--gl-space-lg) 0;
+}
+
+body .ggd-module-title {
+	margin: 0;
+	font-family: var(--gl-font-heading);
+	font-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.55rem);
+	line-height: 1.3;
+}
+
+body .ggd-source-attribution {
+	margin: var(--gl-space-xs) 0 0;
+	font-size: var(--gl-size-xs);
+	color: var(--gl-text-muted);
+}
+
+body .ggd-error {
+	margin: var(--gl-space-xs) 0;
+	padding: var(--gl-space-xs) var(--gl-space-sm);
+	border-radius: var(--gl-radius-sm);
+	border: 1px solid rgba(155, 34, 38, 0.35);
+	background: rgba(155, 34, 38, 0.12);
+	color: #6e1820;
+	font-weight: 600;
+}
+
+body .ggd-table {
+	width: 100%;
+	min-width: 640px;
+	border-collapse: collapse;
+	border: 1px solid var(--gl-border-strong);
+	background: rgba(255, 255, 255, 0.9);
+	font-size: var(--gl-size-sm);
+	line-height: 1.45;
+}
+
+body .ggd-table caption {
+	caption-side: top;
+	text-align: left;
+	margin-bottom: var(--gl-space-xs);
+	font-size: var(--gl-size-sm);
+	font-weight: 600;
+	color: var(--gl-text-secondary);
+}
+
+body .ggd-table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: #ede4d6;
+	color: var(--gl-text-primary);
+}
+
+body .ggd-table th,
+body .ggd-table td {
+	padding: 0.56rem 0.62rem;
+	border: 1px solid var(--gl-border-soft);
+	vertical-align: top;
+	text-align: left;
+}
+
+body .ggd-table tbody tr:nth-child(even) {
+	background: rgba(236, 227, 214, 0.36);
+}
+
+body .ggd-table tbody tr:hover {
+	background: rgba(29, 63, 102, 0.08);
+}
+
+body .ggd-table a {
+	font-weight: 600;
+}
+
+body .ggd-table :where(a, button, [tabindex]):focus-visible {
+	outline: var(--gl-focus-outline);
+	outline-offset: 1px;
+}
+
+body .ggd-subtext,
+body .ggd-muted {
+	font-size: var(--gl-size-xs);
+	color: var(--gl-text-muted);
+}
+
+body .ggd-bucket {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.1rem 0.45rem;
+	border-radius: var(--gl-radius-pill);
+	font-size: 0.81rem;
+	font-weight: 700;
+	border: 1px solid transparent;
+}
+
+body .ggd-bucket-fresh {
+	background: var(--gl-chip-fresh-bg);
+	color: var(--gl-chip-fresh-text);
+	border-color: rgba(31, 106, 73, 0.28);
+}
+
+body .ggd-bucket-aging {
+	background: var(--gl-chip-aging-bg);
+	color: var(--gl-chip-aging-text);
+	border-color: rgba(156, 100, 12, 0.28);
+}
+
+body .ggd-bucket-stale {
+	background: var(--gl-chip-stale-bg);
+	color: var(--gl-chip-stale-text);
+	border-color: rgba(155, 34, 38, 0.28);
+}
+
+body .ggd-bucket-unknown {
+	background: var(--gl-chip-unknown-bg);
+	color: var(--gl-chip-unknown-text);
+	border-color: rgba(75, 90, 103, 0.3);
+}
+
+/* Table wrapper helper for Gutenberg columns. */
+.gl-dashboard-table,
+body .ggd-table-wrap {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 840px) {
+	body .ggd-table {
+		min-width: 560px;
+	}
+}

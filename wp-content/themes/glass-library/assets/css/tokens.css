@@ -1,0 +1,118 @@
+/**
+ * Glass Library tokens.
+ * Wisconsin reading-room palette with reusable semantic variables.
+ */
+
+:root {
+	/* Core palette */
+	--gl-ink-900: #1c2530;
+	--gl-ink-700: #334155;
+	--gl-ink-600: #4b5a67;
+	--gl-parchment-100: #fcfaf6;
+	--gl-parchment-200: #f6f1e8;
+	--gl-parchment-300: #ece3d6;
+	--gl-wood-700: #79553a;
+	--gl-wood-500: #a37855;
+	--gl-wood-300: #c3a489;
+	--gl-pine-700: #1f4a43;
+	--gl-lake-800: #1d3f66;
+	--gl-lake-900: #16314e;
+	--gl-lake-focus: #0b4d7a;
+	--gl-success: #1f6a49;
+	--gl-warning: #9c640c;
+	--gl-danger: #9b2226;
+
+	/* Semantic text */
+	--gl-text-primary: var(--gl-ink-900);
+	--gl-text-secondary: var(--gl-ink-700);
+	--gl-text-muted: var(--gl-ink-600);
+	--gl-text-on-dark: #f8f6f2;
+	--gl-link: var(--gl-lake-800);
+	--gl-link-hover: var(--gl-lake-900);
+
+	/* Semantic surfaces */
+	--gl-surface-page: var(--gl-parchment-100);
+	--gl-surface-subtle: var(--gl-parchment-200);
+	--gl-surface-panel: rgba(252, 248, 240, 0.88);
+	--gl-surface-panel-solid: #f8f3ea;
+	--gl-surface-interactive: #ffffff;
+	--gl-surface-header: rgba(250, 244, 235, 0.9);
+	--gl-surface-emphasis: #2f4858;
+
+	/* Borders and depth */
+	--gl-border-soft: rgba(121, 85, 58, 0.25);
+	--gl-border-strong: rgba(121, 85, 58, 0.45);
+	--gl-shadow-sm: 0 1px 3px rgba(45, 34, 25, 0.07);
+	--gl-shadow-md: 0 6px 16px rgba(45, 34, 25, 0.11);
+	--gl-shadow-lg: 0 12px 28px rgba(45, 34, 25, 0.14);
+
+	/* Focus */
+	--gl-focus-ring-color: var(--gl-lake-focus);
+	--gl-focus-ring: 0 0 0 3px rgba(11, 77, 122, 0.28);
+	--gl-focus-outline: 3px solid var(--gl-focus-ring-color);
+	--gl-focus-offset: 2px;
+
+	/* Typography */
+	--gl-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--gl-font-heading: Georgia, "Times New Roman", Times, serif;
+	--gl-size-xs: 0.8125rem;
+	--gl-size-sm: 0.9375rem;
+	--gl-size-body: clamp(1rem, 0.98rem + 0.2vw, 1.08rem);
+	--gl-size-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+	--gl-size-xl: clamp(1.4rem, 1.22rem + 0.8vw, 1.9rem);
+	--gl-size-2xl: clamp(1.75rem, 1.45rem + 1.1vw, 2.4rem);
+	--gl-lh-body: 1.65;
+	--gl-lh-heading: 1.3;
+
+	/* Spacing scale */
+	--gl-space-2xs: 0.375rem;
+	--gl-space-xs: 0.625rem;
+	--gl-space-sm: 0.875rem;
+	--gl-space-md: 1.125rem;
+	--gl-space-lg: 1.5rem;
+	--gl-space-xl: 2rem;
+	--gl-space-2xl: 2.75rem;
+	--gl-space-3xl: 3.5rem;
+
+	/* Geometry */
+	--gl-radius-sm: 8px;
+	--gl-radius-md: 12px;
+	--gl-radius-lg: 14px;
+	--gl-radius-pill: 999px;
+	--gl-content-max: 760px;
+	--gl-wide-max: 1180px;
+
+	/* Glass panel recipe */
+	--gl-panel-bg: var(--gl-surface-panel);
+	--gl-panel-bg-solid: var(--gl-surface-panel-solid);
+	--gl-panel-border: 1px solid var(--gl-border-soft);
+	--gl-panel-blur: 12px;
+	--gl-panel-shadow: var(--gl-shadow-md);
+
+	/* Inputs and controls */
+	--gl-input-bg: var(--gl-surface-interactive);
+	--gl-input-border: 1px solid var(--gl-border-strong);
+	--gl-input-radius: var(--gl-radius-sm);
+	--gl-input-padding: 0.625rem 0.85rem;
+
+	/* Status chips */
+	--gl-chip-fresh-bg: #e8f4ec;
+	--gl-chip-fresh-text: #1f6a49;
+	--gl-chip-aging-bg: #fff3dc;
+	--gl-chip-aging-text: #7d5108;
+	--gl-chip-stale-bg: #fbe7e8;
+	--gl-chip-stale-text: #7d1b23;
+	--gl-chip-unknown-bg: #edf1f5;
+	--gl-chip-unknown-text: #334155;
+
+	/* Bridge to Kadence global palette */
+	--global-palette1: var(--gl-lake-800);
+	--global-palette2: var(--gl-pine-700);
+	--global-palette3: var(--gl-ink-900);
+	--global-palette4: var(--gl-wood-700);
+	--global-palette5: var(--gl-parchment-100);
+	--global-palette6: var(--gl-parchment-200);
+	--global-palette7: var(--gl-lake-focus);
+	--global-palette8: var(--gl-wood-500);
+	--global-palette9: var(--gl-parchment-300);
+}

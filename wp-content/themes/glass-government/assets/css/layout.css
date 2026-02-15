@@ -1,0 +1,333 @@
+/**
+ * GRID SYSTEMS
+ */
+
+/* Card Grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-8);
+    margin-block: var(--space-12);
+}
+
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+}
+
+/* Content Grid (Sidebar Layout) */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr var(--sidebar-width);
+    gap: var(--space-12);
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/**
+ * PAGE STRUCTURE
+ */
+
+.page-header {
+    padding-block: var(--space-12) var(--space-10);
+    text-align: center;
+    background: var(--glass-bg-medium);
+    backdrop-filter: var(--glass-blur-lg);
+    -webkit-backdrop-filter: var(--glass-blur-lg);
+    border: 1px solid var(--glass-border-strong);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: var(--space-16);
+    margin-top: calc(var(--space-8) * -1);
+    box-shadow: var(--glass-shadow-lg);
+    position: relative;
+    z-index: 2;
+}
+
+.page-title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-black);
+    margin-bottom: var(--space-4);
+    letter-spacing: -0.02em;
+    /*color: var(--color-text-primary); */
+}
+
+.page-description {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin-inline: auto;
+    line-height: var(--line-height-relaxed);
+    font-weight: var(--font-weight-medium);
+}
+
+/**
+ * CONTENT SECTIONS
+ */
+
+.content-section {
+    padding-block: var(--space-12);
+    position: relative;
+    z-index: 1;
+}
+
+.content-section + .content-section {
+    margin-top: calc(var(--space-6) * -1);
+    z-index: 2;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+    padding: var(--space-8);
+    background: var(--glass-bg-light);
+    backdrop-filter: var(--glass-blur-md);
+    -webkit-backdrop-filter: var(--glass-blur-md);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--glass-shadow-sm);
+}
+
+.section-title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-4);
+    font-weight: var(--font-weight-black);
+}
+
+.section-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin-inline: auto;
+    font-weight: var(--font-weight-medium);
+}
+
+/**
+ * BREADCRUMBS
+ */
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.breadcrumbs__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.breadcrumbs__link {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.breadcrumbs__link:hover {
+    text-decoration: underline;
+}
+
+.breadcrumbs__separator {
+    color: var(--color-text-tertiary);
+}
+
+.breadcrumbs__current {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+}
+
+/**
+ * FOOTER
+ */
+
+.site-footer {
+    background: var(--glass-bg-medium);
+    backdrop-filter: var(--glass-blur-lg);
+    -webkit-backdrop-filter: var(--glass-blur-lg);
+    border-top: 1px solid var(--glass-border-strong);
+    box-shadow: 0 -8px 32px rgba(15, 23, 42, 0.08);
+    padding-block: var(--space-16) var(--space-8);
+    margin-top: var(--space-20);
+    position: relative;
+    z-index: 3;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-12);
+    margin-bottom: var(--space-12);
+}
+
+.footer-section__title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-4);
+    color: var(--color-text-primary);
+}
+
+.footer-section__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.footer-section__link {
+    color: var(--color-text-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    font-weight: var(--font-weight-medium);
+}
+
+.footer-section__link:hover {
+    color: var(--color-primary);
+}
+
+.footer-bottom {
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--glass-border-strong);
+    text-align: center;
+    color: var(--color-text-tertiary);
+    font-size: var(--font-size-sm);
+}
+
+.footer-bottom p {
+    margin-bottom: var(--space-2);
+}
+
+/**
+ * HERO SECTION - Floating Glass
+ */
+
+.hero-section {
+    position: relative;
+    z-index: 3;
+    margin-top: calc(var(--space-12) * -1);
+    margin-bottom: var(--space-16);
+}
+
+.hero-section .section-header {
+    padding: var(--space-12) var(--space-8);
+    background: var(--glass-bg-medium);
+    backdrop-filter: var(--glass-blur-xl);
+    -webkit-backdrop-filter: var(--glass-blur-xl);
+    border: 1px solid var(--glass-border-strong);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--glass-shadow-xl);
+    transform: translateY(-20px);
+}
+
+.hero-section .section-title {
+    font-size: var(--font-size-4xl);
+    color: var(--color-text-primary);
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.5);
+}
+
+.hero-section .section-subtitle {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+/**
+ * FEATURES SECTION - Layered Glass Cards
+ */
+
+.features-section {
+    position: relative;
+    z-index: 2;
+}
+
+.features-section .card-grid {
+    margin-top: var(--space-8);
+}
+
+/**
+ * ENHANCED TEXT CONTRAST ON GLASS
+ */
+
+.glass-panel h1,
+.glass-panel h2,
+.glass-panel h3,
+.glass-panel h4,
+.glass-panel h5,
+.glass-panel h6 {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.glass-panel p,
+.glass-panel li {
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-normal);
+}
+
+/* Increase contrast for links on glass */
+.glass-panel a {
+    color: var(--color-primary-dark);
+    font-weight: var(--font-weight-semibold);
+}
+
+.glass-panel a:hover {
+    color: var(--color-primary);
+}
+
+/**
+ * CONTENT ARTICLE - Glass Panel Enhancement
+ */
+
+.content-article {
+    padding: var(--space-12);
+    margin-bottom: var(--space-8);
+}
+
+.entry-header {
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--glass-border-strong);
+}
+
+.entry-title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--space-4);
+    color: var(--color-text-primary);
+}
+
+.entry-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+    font-weight: var(--font-weight-medium);
+}
+
+.meta-separator {
+    color: var(--glass-border-strong);
+}
+
+.entry-content {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+    color: var(--color-text-secondary);
+}
+
+.entry-content h2,
+.entry-content h3,
+.entry-content h4 {
+    color: var(--color-text-primary);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-4);
+}

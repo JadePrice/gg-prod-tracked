@@ -1,0 +1,183 @@
+:root {
+  --font-serif: var(--gg-font-header);
+  --font-sans: var(--gg-font-body);
+  --font-mono: var(--gg-font-mono);
+}
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  background: var(--paper-0);
+  background-image: var(--paper-vignette), var(--paper-texture);
+  background-repeat: no-repeat, repeat;
+  background-size: cover, auto;
+  color: var(--ink-0);
+  font-family: var(--gg-font-body);
+  font-size: var(--type-body-size);
+  font-weight: 400;
+  line-height: var(--type-body-line);
+}
+
+/*
+ * Optional future hook: add class `has-reading-room-texture` on <body>
+ * to enable subtle paper grain + vignette. Off by default.
+ */
+body.gg-library-child.has-reading-room-texture {
+  --paper-texture:
+    repeating-linear-gradient(
+      0deg,
+      rgba(30, 27, 23, 0.015) 0 1px,
+      transparent 1px 4px
+    );
+  --paper-vignette:
+    radial-gradient(
+      circle at center,
+      rgba(0, 0, 0, 0) 58%,
+      rgba(30, 27, 23, 0.08) 100%
+    );
+}
+
+@media (prefers-contrast: more) {
+  body.gg-library-child.has-reading-room-texture {
+    --paper-texture: none;
+    --paper-vignette: none;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--gg-font-header);
+  color: var(--ink-0);
+}
+
+h1 {
+  font-size: var(--type-display-size);
+  line-height: var(--type-display-line);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--type-section-size);
+  line-height: var(--type-section-line);
+  font-weight: 600;
+}
+
+h3,
+h4 {
+  font-size: var(--type-item-size);
+  line-height: var(--type-item-line);
+  font-weight: 600;
+}
+
+body.gg-library-child :is(
+  .main-navigation a,
+  .menu-toggle,
+  .wp-block-navigation-item__content,
+  .btn
+) {
+  font-family: var(--gg-font-header);
+}
+
+code,
+pre,
+kbd,
+samp,
+.hash,
+.gg-mono,
+[data-record-hash],
+.gg-hash code {
+  font-family: var(--gg-font-mono);
+  font-size: var(--type-meta-size);
+  line-height: var(--type-meta-line);
+}
+
+a {
+  color: var(--accent-slate);
+}
+
+/* Ensure footer attribution links remain WCAG AA on light footer backgrounds. */
+a[href$="kadencewp.com/"] {
+  color: var(--accent-slate) !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.gg-container {
+  max-width: var(--reading-room-max);
+  margin-inline: auto;
+  padding: 0 var(--reading-room-gutter);
+}
+
+/* Skip link. */
+.gg-skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.gg-skip-link:focus {
+  left: 1rem;
+  top: .5rem;
+  width: auto;
+  height: auto;
+  background: var(--paper-1);
+  color: var(--ink-0);
+  border: 2px solid var(--focus-ring);
+  padding: .5rem .75rem;
+  border-radius: 4px;
+  z-index: 10000;
+  box-shadow: none;
+}
+
+/* Ensure anchor does not create layout oddities. */
+.gg-main-anchor {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Make sure tap targets meet 44x44 on mobile for menu toggles/buttons. */
+button,
+.btn {
+  min-height: 44px;
+}
+
+/*
+ * If a legacy glass-theme accessibility widget is present,
+ * hide only the reduce-transparency control.
+ */
+.gl-a11y-toggle [data-pref="reduce-transparency"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

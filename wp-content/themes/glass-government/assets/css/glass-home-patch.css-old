@@ -1,0 +1,154 @@
+/* =====================================================
+   glass-home-patch.css
+   Glassy Brutalist Homepage Patch
+   Headers, Cards, Nav, Transparency Slider
+===================================================== */
+
+/* =========================
+   GLASSY HEADERS
+========================= */
+.glass-header {
+    color: var(--color-text-primary) !important;
+    font-weight: var(--font-weight-bold) !important;
+    text-shadow:
+        1px 1px 0 rgba(15,23,42,0.8),
+        -1px -1px 0 rgba(15,23,42,0.8),
+        1px -1px 0 rgba(15,23,42,0.8),
+        -1px 1px 0 rgba(15,23,42,0.8),
+        0 2px 4px rgba(15,23,42,0.5);
+    line-height: 1.35;
+    background-color: transparent !important;
+    display: inline-block;
+    z-index: 10;
+}
+
+.glass-subtitle {
+    color: var(--color-text-secondary) !important;
+    text-shadow: 0 1px 2px rgba(15,23,42,0.5);
+}
+
+/* =========================
+   GLASS PANELS / CARDS
+========================= */
+.glass-panel {
+    background-color: rgba(255, 255, 255, 0.55); /* default glass */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(15,23,42,0.08);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 8px 32px rgba(15,23,42,0.08);
+    padding: var(--space-4);
+    margin-bottom: var(--space-6);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Card grid */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Card content */
+.card__title {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-2);
+}
+
+.card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card__title a:hover,
+.card__title a:focus {
+    color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.card__content {
+    color: var(--color-text-secondary);
+    flex-grow: 1;
+}
+
+.card__footer .btn {
+    align-self: start;
+    margin-top: var(--space-3);
+}
+
+/* =========================
+   PRIMARY NAV LINK OVERRIDE
+========================= */
+.primary-nav__link {
+    color: var(--color-text-primary) !important;
+    font-weight: var(--font-weight-bold) !important;
+    text-shadow:
+        1px 1px 0 rgba(15,23,42,0.8),
+        -1px -1px 0 rgba(15,23,42,0.8);
+}
+
+/* =========================
+   RESPONSIVE TYPOGRAPHY
+========================= */
+@media (max-width: 768px) {
+    .glass-header {
+        font-size: 1.8rem;
+    }
+    .glass-subtitle {
+        font-size: 1rem;
+    }
+}
+
+/* =========================
+   TRANSPARENCY SLIDER (FRONT-END TEST)
+========================= */
+#transparency-control {
+    position: fixed;
+    bottom: var(--space-4);
+    right: var(--space-4);
+    background: rgba(255,255,255,0.85);
+    padding: var(--space-2);
+    border-radius: var(--border-radius-md);
+    z-index: 9999;
+    font-family: var(--font-primary);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+#transparency-control label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+}
+
+#transparency-control input[type="range"] {
+    width: 150px;
+}
+
+/* =========================
+   FRONT-END TRANSPARENCY JS
+   Place this in a <script> or enqueue separately
+========================= */
+/*
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const slider = document.querySelector('#transparency-control input');
+    const panels = document.querySelectorAll('.glass-panel');
+    slider.addEventListener('input', function() {
+        const alpha = parseFloat(slider.value);
+        panels.forEach(panel => {
+            panel.style.backgroundColor = `rgba(255,255,255,${alpha})`;
+        });
+    });
+});
+</script>
+*/

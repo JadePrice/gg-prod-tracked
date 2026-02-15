@@ -1,0 +1,229 @@
+/*
+Theme Name: Glass Government - Glassy Brutalist
+Theme URI: https://glassgovernment.org
+Description: Accessible glassy brutalist design for civic transparency. WCAG 2.1 AA compliant.
+Author: Glass Government
+Template: kadence
+Version: 2.0.0
+License: GNU General Public License v2 or later
+Text Domain: kadence-child-glass
+*/
+
+/* ==========================================================
+   IMPORT DESIGN SYSTEM
+   ========================================================== */
+
+@import url('assets/css/variables.css');
+@import url('assets/css/base.css');
+@import url('assets/css/components.css');
+@import url('assets/css/navigation.css');
+@import url('assets/css/layout.css');
+@import url('assets/css/accessibility.css');
+
+/* ==========================================================
+   CARD / PANEL GRID (single source of truth)
+   ========================================================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6, 1.5rem);
+    margin-block: var(--space-6, 1.5rem);
+}
+
+/* ==========================================================
+   GLASS PANEL BASE
+   ========================================================== */
+
+.glass-panel {
+    position: relative;
+    padding: var(--space-6, 1.5rem);
+    border-radius: var(--border-radius-md, 8px);
+    color: #111;
+    overflow: hidden;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* subtle contrast overlay */
+.glass-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.04);
+    pointer-events: none;
+}
+
+.glass-panel > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================================
+   GLASS INTENSITY VARIANTS
+   ========================================================== */
+
+:root {
+    --glass-opacity: 0.18;
+}
+
+.glass-light {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.glass-medium {
+    background: rgba(255, 255, 255, var(--glass-opacity));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.glass-strong {
+    background: rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* elevation */
+.glass-elevated {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+}
+
+.glass-floating {
+    box-shadow: 0 12px 24px rgba(0,0,0,0.16);
+    transform: translateY(-4px);
+}
+
+/* ==========================================================
+   PANEL CONTENT
+   ========================================================== */
+
+.card__icon {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-3, 0.75rem);
+}
+
+.card__title {
+    margin: 0 0 var(--space-3, 0.75rem);
+    font-size: 1.25rem;
+    line-height: 1.25;
+}
+
+.card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card__title a:hover,
+.card__title a:focus {
+    text-decoration: underline;
+}
+
+.card__content {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: var(--space-4, 1rem);
+}
+
+/* ==========================================================
+   PANEL ACTIONS
+   ========================================================== */
+
+.card__footer {
+    margin-top: auto;
+}
+
+.glass-btn {
+    display: inline-block;
+    padding: 0.6rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.glass-btn.btn-primary {
+    background: #4f46e5;
+    color: #fff;
+}
+
+.glass-btn.btn-primary:hover,
+.glass-btn.btn-primary:focus {
+    background: #3730a3;
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.5);
+    transform: translateY(-1px);
+}
+
+.glass-btn.btn-secondary {
+    background: #e5e7eb;
+    color: #111;
+}
+
+.glass-btn.btn-secondary:hover,
+.glass-btn.btn-secondary:focus {
+    background: #d1d5db;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.15);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================
+   WCAG CONTRAST GUARANTEES (scoped, not global nukes)
+   ========================================================== */
+
+.glass-panel,
+.card {
+    color: #111;
+}
+
+.glass-panel p,
+.glass-panel li,
+.card p,
+.card li {
+    color: #2b2b2b;
+}
+
+.breadcrumbs,
+.breadcrumbs__list,
+.breadcrumbs__item {
+    color: #374151;
+}
+
+.breadcrumbs__link {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.breadcrumbs__current {
+    font-weight: 600;
+    color: #111;
+}
+
+/* footer explicitly dark */
+.site-footer,
+.site-footer p,
+.site-footer li {
+    color: #e5e7eb;
+}
+
+.site-footer a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}

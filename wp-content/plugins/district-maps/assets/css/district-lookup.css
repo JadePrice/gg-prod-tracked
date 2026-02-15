@@ -1,0 +1,270 @@
+/**
+ * Glass Government Map - Design System v2.2
+ * Aligning with Glass Government "glassmorphic" aesthetic.
+ */
+
+:root {
+    /* Glass Government Design Tokens */
+    --gg-surface-glass: rgba(255, 255, 255, 0.7);
+    --gg-surface-glass-dark: rgba(15, 23, 42, 0.8);
+    --gg-border-glass: rgba(255, 255, 255, 0.3);
+    --gg-border-glass-dark: rgba(255, 255, 255, 0.1);
+    --gg-text-primary: #1e293b;
+    --gg-text-muted: #475569;
+    --gg-text-on-dark: #f8fafc;
+    --gg-accent: #2563eb;
+    --gg-accent-hover: #1d4ed8;
+    --gg-focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.4);
+    --gg-error: #dc2626;
+    --gg-success: #16a34a;
+
+    /* Glass Effect */
+    --gg-blur: blur(12px);
+    --gg-shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+
+    /* Spacing & Radius */
+    --gg-space-md: 1.5rem;
+    --gg-radius-lg: 1rem;
+    --gg-radius-md: 0.5rem;
+}
+
+.glass-gov-district-lookup {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--gg-text-primary);
+    line-height: 1.6;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 var(--gg-space-md);
+}
+
+/* Glass Panels */
+.glass-gov-search,
+.glass-gov-controls,
+.glass-gov-results,
+.glass-gov-privacy {
+    background: var(--gg-surface-glass);
+    backdrop-filter: var(--gg-blur);
+    -webkit-backdrop-filter: var(--gg-blur);
+    border: 1px solid var(--gg-border-glass);
+    border-radius: var(--gg-radius-lg);
+    padding: var(--gg-space-md);
+    box-shadow: var(--gg-shadow-glass);
+    margin-bottom: var(--gg-space-md);
+}
+
+.glass-gov-section-heading {
+    margin-top: 0;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--gg-text-primary);
+}
+
+/* Form Elements */
+.glass-gov-input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--gg-border-glass);
+    border-radius: var(--gg-radius-md);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--gg-text-primary) !important;
+    transition: all 0.2s ease;
+}
+
+.glass-gov-input::placeholder {
+    color: var(--gg-text-muted);
+    opacity: 1;
+}
+
+.glass-gov-input:focus {
+    outline: none;
+    background: white;
+    border-color: var(--gg-accent);
+    box-shadow: var(--gg-focus-ring);
+}
+
+.glass-gov-button {
+    background: var(--gg-accent);
+    color: white;
+    border: none;
+    border-radius: var(--gg-radius-md);
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.glass-gov-button:hover {
+    background: var(--gg-accent-hover);
+    transform: translateY(-1px);
+}
+
+.glass-gov-button:focus {
+    outline: none;
+    box-shadow: var(--gg-focus-ring);
+}
+
+/* Map Container */
+.glass-gov-map-wrapper {
+    border-radius: var(--gg-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--gg-border-glass);
+    box-shadow: var(--gg-shadow-glass);
+    margin-bottom: var(--gg-space-md);
+    height: 500px;
+}
+
+#glass-gov-map {
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+}
+
+/* Toggles */
+.glass-gov-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.glass-gov-toggle {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    border: 1px solid var(--gg-border-glass);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.glass-gov-toggle:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.glass-gov-toggle-indicator {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-left: 0.5rem;
+}
+
+/* Results */
+.glass-gov-district-list {
+    list-style: none;
+    padding: 0;
+}
+
+.glass-gov-district-item {
+    background: rgba(255, 255, 255, 0.5);
+    border-left: 4px solid var(--gg-accent);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 0 var(--gg-radius-md) var(--gg-radius-md) 0;
+}
+
+/* Status Messages */
+.glass-gov-status {
+    padding: 1rem;
+    border-radius: var(--gg-radius-md);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.glass-gov-status[data-type="error"] {
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--gg-error);
+    border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.glass-gov-status[data-type="success"] {
+    background: rgba(22, 163, 74, 0.1);
+    color: var(--gg-success);
+    border: 1px solid rgba(22, 163, 74, 0.2);
+}
+
+/* Autocomplete */
+.glass-gov-autocomplete {
+    position: absolute;
+    z-index: 1000;
+    background: white;
+    border: 1px solid var(--gg-border-glass);
+    border-radius: var(--gg-radius-md);
+    box-shadow: var(--gg-shadow-glass);
+    width: 100%;
+    max-height: 250px;
+    overflow-y: auto;
+    padding: 0;
+    margin-top: 2px;
+}
+
+.glass-gov-autocomplete-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.glass-gov-autocomplete-item:hover,
+.glass-gov-autocomplete-active {
+    background: #f8fafc;
+}
+
+.glass-gov-autocomplete-primary {
+    display: block;
+    font-weight: 500;
+}
+
+.glass-gov-autocomplete-secondary {
+    font-size: 0.85rem;
+    color: var(--gg-text-muted);
+}
+
+/* Accessibility */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.glass-gov-skip-link {
+    position: fixed;
+    top: 0.5rem;
+    right: 1rem;
+    left: auto;
+    transform: translateY(-140%);
+    background: var(--gg-accent);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: var(--gg-radius-md);
+    z-index: 10000;
+    transition: transform 0.2s ease;
+}
+
+.glass-gov-skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --gg-text-primary: #f8fafc;
+        --gg-text-muted: #94a3b8;
+        --gg-surface-glass: rgba(15, 23, 42, 0.7);
+        --gg-border-glass: rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-gov-input {
+        background: rgba(0, 0, 0, 0.3);
+        color: white;
+    }
+
+    .glass-gov-toggle {
+        background: rgba(255, 255, 255, 0.1);
+    }
+}
