@@ -1,6 +1,0 @@
-Leaflet 1.9.4
-https://leafletjs.com/
-
-Leaflet is (c) Vladimir Agafonkin and contributors.
-Released under the BSD 2-Clause "Simplified" License.
-See: https://github.com/Leaflet/Leaflet/blob/main/LICENSE

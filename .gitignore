@@ -1,3 +1,46 @@
+
+############################################################
+# WordPress mirror: ignore 3rd-party/vendor stuff by default
+############################################################
+
+# Ignore all plugins + themes (vendor noise)
+wp-content/plugins/*
+wp-content/themes/*
+
+# Keep the repo structure
+!wp-content/plugins/
+!wp-content/themes/
+
+############################################################
+# Allowlist: CUSTOM / Glass Government / GG / library themes
+############################################################
+
+# --- Custom plugins (adjust names to your actual custom dirs) ---
+!wp-content/plugins/glass-government*/
+!wp-content/plugins/glass-library*/
+!wp-content/plugins/library-core*/
+!wp-content/plugins/gg-*/
+!wp-content/plugins/district-*/
+!wp-content/plugins/map-test2/
+
+# --- Custom themes ---
+!wp-content/themes/glass-government*/
+!wp-content/themes/glass-library*/
+!wp-content/themes/gg-library-child/
+!wp-content/themes/glass-government-kadence-child/
+!wp-content/themes/kadence-child-glassgovernment/
+
+############################################################
+# Always ignore giant junk (even if it sneaks in)
+############################################################
+wp-content/uploads/
+wp-content/cache/
+wp-content/wflogs/
+wp-content/ai1wm-backups/
+wp-content/litespeed/
+**/*.log
+**/.DS_Store
+
 # Never track these WP-content landfills
 wp-content/uploads/
 wp-content/cache/
