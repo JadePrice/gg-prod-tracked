@@ -1,0 +1,294 @@
+:root{
+  /* Base */
+  --bg: #0b0f14;
+  --text: #f2f5f7;
+  --muted: rgba(242,245,247,0.78);
+
+  /* Glass recipe (works even without blur) */
+  --glass-tint: rgba(10,14,20,0.62);
+  --glass: rgba(255,255,255,0.06);
+  --glass-strong: rgba(255,255,255,0.10);
+  --glass-border: rgba(255,255,255,0.18);
+
+  /* Accent */
+  --accent: #ff3b3b;
+
+  /* Shadows */
+  --shadow-soft: 0 10px 28px rgba(0,0,0,0.45);
+  --shadow-glow: 0 0 0 2px rgba(255,59,59,0.18);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  font-family: "Courier New", monospace;
+  margin:0;
+  background:
+    radial-gradient(1200px 800px at 18% 12%, rgba(255,59,59,0.10), transparent 60%),
+    radial-gradient(900px 700px at 80% 30%, rgba(255,255,255,0.06), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.35;
+  text-rendering: optimizeLegibility;
+}
+
+.container{ max-width:1200px; margin:0 auto; padding:2rem; }
+
+h1,h2,h3{ margin:0 0 0.5rem 0; font-weight:800; letter-spacing:0.05em; }
+p{ margin:0.5rem 0; }
+.small{ font-size:12px; color: var(--muted); }
+
+/* Better SR utility */
+.screen-reader-text{
+  position:absolute !important;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  white-space:nowrap;
+  border:0;
+}
+
+/* -----------------------
+   Controls
+------------------------ */
+button{
+  cursor:pointer;
+  padding:0.55rem 1rem;
+  border:2px solid var(--glass-border);
+  background:
+    linear-gradient(to bottom right, rgba(255,255,255,0.10), rgba(255,255,255,0.04)),
+    var(--glass-tint);
+  color: var(--text);
+  text-transform:uppercase;
+  font-weight:800;
+  letter-spacing:0.04em;
+  border-radius:10px;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.15s, border-color 0.15s;
+}
+
+button:hover{
+  background:
+    linear-gradient(to bottom right, rgba(255,255,255,0.14), rgba(255,255,255,0.06)),
+    rgba(10,14,20,0.55);
+  transform:translateY(-1px);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.10), 0 10px 24px rgba(0,0,0,0.35);
+}
+
+/* Don’t rely on focus-within. Cards/buttons need loud focus themselves. */
+button:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  box-shadow: var(--shadow-soft), var(--shadow-glow);
+}
+
+button.active{
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft), var(--shadow-glow);
+}
+
+/* Category buttons (if you use aria-pressed) */
+.category-card[aria-pressed="true"]{
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft), var(--shadow-glow);
+}
+
+input[type="search"]{
+  padding:0.65rem 0.75rem;
+  border:2px solid var(--glass-border);
+  background:
+    linear-gradient(to bottom right, rgba(255,255,255,0.08), rgba(255,255,255,0.03)),
+    var(--glass-tint);
+  color: var(--text);
+  border-radius:10px;
+  margin-bottom:1rem;
+  width:100%;
+  max-width:420px;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+input[type="search"]::placeholder{ color: rgba(242,245,247,0.55); }
+
+input[type="search"]:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-color: rgba(255,59,59,0.55);
+  box-shadow: var(--shadow-soft), var(--shadow-glow);
+}
+
+/* Blur only when supported */
+@supports (backdrop-filter: blur(10px)){
+  button, input[type="search"], .card, .detail-panel{
+    backdrop-filter: blur(10px);
+  }
+}
+
+/* -----------------------
+   Grid
+------------------------ */
+.grid{ display:grid; gap:1rem; }
+.grid-cols-1{ grid-template-columns: 1fr; }
+.grid-cols-2{ grid-template-columns: repeat(2,1fr); }
+.grid-cols-3{ grid-template-columns: repeat(3,1fr); }
+
+@media(max-width:768px){
+  .grid-cols-3, .grid-cols-2{ grid-template-columns:1fr; }
+}
+
+/* -----------------------
+   Cards
+------------------------ */
+.card{
+  /* Default accent; JS can override per card via --accent */
+  --accent: var(--accent);
+
+  background:
+    linear-gradient(to bottom right, var(--glass-strong), var(--glass)),
+    var(--glass-tint);
+  padding:1rem;
+  padding-right:3.25rem; /* reserve space for mini pie */
+  border:2px solid var(--glass-border);
+  border-radius:12px;
+  position:relative;
+  transition: transform 0.12s, box-shadow 0.15s, border-color 0.15s, background 0.15s;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Subtle inner highlight */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), transparent 45%);
+  opacity:0.55;
+}
+
+.card:hover{
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.30);
+  box-shadow: var(--shadow-soft), 0 0 18px rgba(255,59,59,0.16);
+}
+
+.card:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+  border-color: rgba(255,255,255,0.34);
+  box-shadow: var(--shadow-soft), 0 0 0 3px rgba(255,59,59,0.22), 0 0 22px rgba(255,59,59,0.18);
+}
+
+/* If you ever add focusable children later */
+.card:focus-within{
+  border-color: rgba(255,255,255,0.30);
+}
+
+/* Little color chip. Prefer to drive via CSS variable. */
+.category-color{
+  display:inline-block;
+  width:12px;
+  height:12px;
+  margin-right:0.35rem;
+  border-radius:2px;
+  background: var(--accent);
+  border: 1px solid rgba(255,255,255,0.22);
+  vertical-align: middle;
+}
+
+.meta{ margin-top:0.35rem; color: var(--muted); }
+
+/* Decorative people icons */
+.people-icons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.25rem;
+  margin-top:0.55rem;
+}
+
+.people-icons svg{
+  fill: rgba(242,245,247,0.22);
+  width:16px;
+  height:16px;
+}
+
+.people-more{
+  font-size:12px;
+  color: rgba(242,245,247,0.72);
+  margin-left:0.25rem;
+}
+
+/* Percentage bar with track for contrast */
+.percentage-wrap{
+  margin-top:0.5rem;
+  height:10px;
+  border-radius:999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  overflow:hidden;
+}
+
+.percentage-bar{
+  height:100%;
+  background: var(--accent);
+}
+
+/* Mini pie uses currentColor in the revised JS */
+.mini-pie{
+  position:absolute;
+  top:0.9rem;
+  right:0.9rem;
+  color: var(--accent);
+}
+
+/* -----------------------
+   Detail Panel (works with JS hidden toggling)
+------------------------ */
+.detail-panel{
+  background:
+    linear-gradient(to bottom right, rgba(255,255,255,0.12), rgba(255,255,255,0.05)),
+    rgba(10,14,20,0.70);
+  border:2px solid rgba(255,59,59,0.55);
+  padding:1rem;
+  margin-top:1rem;
+  border-radius:12px;
+  box-shadow: var(--shadow-soft), 0 0 24px rgba(255,59,59,0.14);
+}
+
+.detail-panel[hidden]{
+  display:none !important;
+}
+
+/* -----------------------
+   Totals
+------------------------ */
+.total-counter{
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  font-size:1.5rem;
+  font-weight:800;
+  margin:1rem 0;
+}
+
+/* -----------------------
+   High contrast preference
+------------------------ */
+@media (prefers-contrast: more){
+  :root{
+    --glass-border: rgba(255,255,255,0.34);
+    --glass: rgba(255,255,255,0.10);
+    --glass-strong: rgba(255,255,255,0.16);
+  }
+
+  .card, .detail-panel, button, input[type="search"]{
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.12), var(--shadow-soft);
+  }
+}
+
+/* -----------------------
+   Reduced motion
+------------------------ */
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; scroll-behavior:auto !important; }
+  .card:hover, button:hover{ transform:none; }
+}

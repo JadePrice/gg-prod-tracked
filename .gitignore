@@ -1,0 +1,10 @@
+# Never track uploads, caches, logs, or backups
+wp-content/uploads/
+wp-content/cache/
+wp-content/wflogs/
+wp-content/ai1wm-backups/
+wp-content/litespeed/
+
+# Common junk
+**/.DS_Store
+**/*.log

@@ -1,0 +1,728 @@
+/**
+ * GlassGovernment District Lookup - Production CSS
+ * 
+ * CONTRACTS:
+ * - All selectors scoped under .glass-gov-district-lookup
+ * - Visibility controlled via [hidden] attribute
+ * - No global styles that could leak into WordPress theme
+ * - Leaflet overrides scoped to component container
+ * - Progressive enhancement: styles work without JS
+ * - Map uses min-height, not fixed height
+ */
+
+/* ============================================
+   CSS CUSTOM PROPERTIES (SCOPED)
+   ============================================ */
+
+.glass-gov-district-lookup {
+    /* Colors: WCAG AA compliant */
+    --glass-gov-primary: #1e3a5f;
+    --glass-gov-secondary: #2c5f2d;
+    --glass-gov-accent: #d97706;
+    --glass-gov-light: #e8f1f8;
+    --glass-gov-border: #94a3b8;
+    --glass-gov-text: #1e293b;
+    --glass-gov-text-muted: #475569;
+    --glass-gov-error: #dc2626;
+    --glass-gov-success: #16a34a;
+    --glass-gov-info: #3b82f6;
+    --glass-gov-focus: #3b82f6;
+    
+    /* Spacing */
+    --glass-gov-space-xs: 0.5rem;
+    --glass-gov-space-sm: 0.75rem;
+    --glass-gov-space-md: 1.25rem;
+    --glass-gov-space-lg: 1.875rem;
+    
+    /* Borders */
+    --glass-gov-radius-sm: 0.25rem;
+    --glass-gov-radius-md: 0.5rem;
+    --glass-gov-radius-lg: 0.75rem;
+    
+    /* Typography */
+    --glass-gov-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+    --glass-gov-font-size-sm: 0.875rem;
+    --glass-gov-font-size-base: 1rem;
+    --glass-gov-font-size-lg: 1.125rem;
+    --glass-gov-font-size-xl: 1.25rem;
+    
+    /* Transitions */
+    --glass-gov-transition: 0.2s ease;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+
+.glass-gov-district-lookup {
+    box-sizing: border-box;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: var(--glass-gov-space-md);
+    font-family: var(--glass-gov-font-family);
+    color: var(--glass-gov-text);
+    line-height: 1.6;
+}
+
+.glass-gov-district-lookup *,
+.glass-gov-district-lookup *::before,
+.glass-gov-district-lookup *::after {
+    box-sizing: inherit;
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+
+/* Visually hidden but accessible to screen readers */
+.glass-gov-district-lookup .visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Native [hidden] attribute enforcement */
+.glass-gov-district-lookup [hidden] {
+    display: none !important;
+}
+
+/* ============================================
+   SKIP LINK
+   ============================================ */
+
+.glass-gov-skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    z-index: 10000;
+    padding: var(--glass-gov-space-xs) var(--glass-gov-space-sm);
+    background: var(--glass-gov-primary);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: var(--glass-gov-radius-sm);
+}
+
+.glass-gov-skip-link:focus {
+    top: 10px;
+    left: 10px;
+    outline: 2px solid var(--glass-gov-focus);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   SECTION HEADINGS
+   ============================================ */
+
+.glass-gov-section-heading {
+    margin: 0 0 var(--glass-gov-space-sm) 0;
+    font-size: var(--glass-gov-font-size-xl);
+    font-weight: 700;
+    color: var(--glass-gov-primary);
+}
+
+.glass-gov-description {
+    margin: 0 0 var(--glass-gov-space-md) 0;
+    font-size: var(--glass-gov-font-size-sm);
+    color: var(--glass-gov-text-muted);
+}
+
+/* ============================================
+   SEARCH SECTION
+   ============================================ */
+
+.glass-gov-search {
+    padding: var(--glass-gov-space-md);
+    margin-bottom: var(--glass-gov-space-md);
+    background: white;
+    border: 2px solid transparent;
+    border-radius: var(--glass-gov-radius-lg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    transition: border-color var(--glass-gov-transition);
+}
+
+.glass-gov-search:focus-within {
+    border-color: var(--glass-gov-focus);
+}
+
+.glass-gov-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--glass-gov-space-sm);
+    align-items: flex-end;
+}
+
+.glass-gov-field {
+    flex: 1 1 15.625rem;
+    min-width: 15.625rem;
+}
+
+.glass-gov-label {
+    display: block;
+    margin-bottom: var(--glass-gov-space-xs);
+    font-weight: 600;
+    font-size: var(--glass-gov-font-size-sm);
+    color: var(--glass-gov-text);
+}
+
+.glass-gov-required {
+    color: var(--glass-gov-error);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.glass-gov-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: var(--glass-gov-font-size-base);
+    color: var(--glass-gov-text);
+    background: white;
+    border: 2px solid var(--glass-gov-border);
+    border-radius: var(--glass-gov-radius-md);
+    transition: all var(--glass-gov-transition);
+}
+
+.glass-gov-input:hover:not(:disabled) {
+    border-color: var(--glass-gov-primary);
+}
+
+.glass-gov-input:focus {
+    outline: none;
+    border-color: var(--glass-gov-focus);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.glass-gov-input:disabled {
+    background: #f1f5f9;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.glass-gov-input[aria-invalid="true"] {
+    border-color: var(--glass-gov-error);
+}
+
+.glass-gov-help {
+    display: block;
+    margin-top: var(--glass-gov-space-xs);
+    font-size: var(--glass-gov-font-size-sm);
+    color: var(--glass-gov-text-muted);
+}
+
+.glass-gov-button {
+    padding: 0.75rem 2rem;
+    font-family: inherit;
+    font-size: var(--glass-gov-font-size-base);
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    border: none;
+    border-radius: var(--glass-gov-radius-md);
+    cursor: pointer;
+    transition: all var(--glass-gov-transition);
+}
+
+.glass-gov-button--primary {
+    background: var(--glass-gov-accent);
+    color: white;
+}
+
+.glass-gov-button--primary:hover:not(:disabled) {
+    background: #b45309;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(217, 119, 6, 0.3);
+}
+
+.glass-gov-button--primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.glass-gov-button:focus-visible {
+    outline: 2px solid var(--glass-gov-focus);
+    outline-offset: 2px;
+}
+
+.glass-gov-button:disabled {
+    background: var(--glass-gov-border);
+    cursor: not-allowed;
+    transform: none;
+}
+
+.glass-gov-button[aria-busy="true"]::after {
+    content: '';
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-left: 0.5rem;
+    border: 2px solid white;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: glass-gov-spin 0.6s linear infinite;
+}
+
+@keyframes glass-gov-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   STATUS MESSAGES
+   ============================================ */
+
+.glass-gov-status {
+    margin-top: var(--glass-gov-space-md);
+    padding: 0.75rem 1rem;
+    font-size: var(--glass-gov-font-size-sm);
+    border-left: 4px solid;
+    border-radius: var(--glass-gov-radius-sm);
+}
+
+/* Status visible when not [hidden], regardless of classes */
+.glass-gov-status:not([hidden]):empty {
+    display: none;
+}
+
+.glass-gov-status[data-type="info"] {
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: var(--glass-gov-info);
+}
+
+.glass-gov-status[data-type="error"] {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: var(--glass-gov-error);
+}
+
+.glass-gov-status[data-type="success"] {
+    background: #dcfce7;
+    color: #166534;
+    border-color: var(--glass-gov-success);
+}
+
+/* ============================================
+   LAYER CONTROLS
+   ============================================ */
+
+.glass-gov-controls {
+    padding: var(--glass-gov-space-md);
+    margin-bottom: var(--glass-gov-space-md);
+    background: white;
+    border-radius: var(--glass-gov-radius-lg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.glass-gov-toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+    gap: var(--glass-gov-space-sm);
+}
+
+.glass-gov-toggle {
+    display: flex;
+    align-items: center;
+    padding: 0.625rem;
+    background: white;
+    border: 2px solid var(--glass-gov-border);
+    border-radius: var(--glass-gov-radius-md);
+    cursor: pointer;
+    transition: all var(--glass-gov-transition);
+}
+
+.glass-gov-toggle:hover {
+    border-color: var(--glass-gov-primary);
+    background: var(--glass-gov-light);
+}
+
+.glass-gov-toggle:focus-within {
+    outline: 2px solid var(--glass-gov-focus);
+    outline-offset: 2px;
+    border-color: var(--glass-gov-focus);
+}
+
+.glass-gov-toggle input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0 0.625rem 0 0;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.glass-gov-toggle input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--glass-gov-focus);
+    outline-offset: 2px;
+}
+
+.glass-gov-toggle-label {
+    flex: 1;
+    font-weight: 500;
+    user-select: none;
+}
+
+.glass-gov-toggle-indicator {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: var(--glass-gov-space-xs);
+    border: 2px solid currentColor;
+    border-radius: var(--glass-gov-radius-sm);
+    flex-shrink: 0;
+}
+
+/* ============================================
+   MAP
+   ============================================ */
+
+.glass-gov-map-wrapper {
+    position: relative;
+    margin-bottom: var(--glass-gov-space-md);
+    background: white;
+    border: 2px solid var(--glass-gov-border);
+    border-radius: var(--glass-gov-radius-lg);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.glass-gov-map {
+    min-height: 25rem;
+    width: 100%;
+}
+
+/* Map grows to this height if Leaflet initializes */
+.glass-gov-map.leaflet-container {
+    height: 37.5rem;
+}
+
+.glass-gov-map-fallback {
+    padding: var(--glass-gov-space-lg);
+    text-align: center;
+    color: var(--glass-gov-text-muted);
+}
+
+.glass-gov-map-fallback p {
+    margin: var(--glass-gov-space-sm) 0;
+}
+
+/* Leaflet overrides - scoped to component */
+.glass-gov-district-lookup .leaflet-popup-content-wrapper {
+    border-radius: var(--glass-gov-radius-md);
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.2);
+}
+
+.glass-gov-district-lookup .leaflet-popup-content {
+    margin: 0.8125rem 1.1875rem;
+    font-family: inherit;
+    line-height: 1.5;
+}
+
+/* ============================================
+   RESULTS
+   ============================================ */
+
+.glass-gov-results {
+    padding: var(--glass-gov-space-md);
+    margin-bottom: var(--glass-gov-space-md);
+    background: white;
+    border-radius: var(--glass-gov-radius-lg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Animation only when removing [hidden] - not on page load */
+@media (prefers-reduced-motion: no-preference) {
+    .glass-gov-results:not([hidden]) {
+        animation: glass-gov-slide-down 0.3s ease-out;
+    }
+}
+
+@keyframes glass-gov-slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-0.625rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glass-gov-district-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.glass-gov-district-item {
+    padding: var(--glass-gov-space-md);
+    margin-bottom: 0.625rem;
+    background: var(--glass-gov-light);
+    border-left: 4px solid;
+    border-radius: var(--glass-gov-radius-sm);
+    transition: all var(--glass-gov-transition);
+}
+
+.glass-gov-district-item:hover {
+    background: #d1e7f5;
+    transform: translateX(0.25rem);
+}
+
+.glass-gov-district-item strong {
+    display: block;
+    margin-bottom: 0.3125rem;
+    font-size: var(--glass-gov-font-size-lg);
+    color: var(--glass-gov-primary);
+}
+
+.glass-gov-district-item span {
+    font-size: var(--glass-gov-font-size-sm);
+    color: var(--glass-gov-text-muted);
+}
+
+.glass-gov-district-item a {
+    color: var(--glass-gov-accent);
+    text-decoration: none;
+    transition: color var(--glass-gov-transition);
+}
+
+.glass-gov-district-item a:hover {
+    color: #b45309;
+    text-decoration: underline;
+}
+
+.glass-gov-district-item a:focus-visible {
+    outline: 2px solid var(--glass-gov-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ============================================
+   PRIVACY NOTICE
+   ============================================ */
+
+.glass-gov-privacy {
+    padding: var(--glass-gov-space-md);
+    background: #f8fafc;
+    border: 1px solid var(--glass-gov-border);
+    border-radius: var(--glass-gov-radius-md);
+    font-size: var(--glass-gov-font-size-sm);
+    color: var(--glass-gov-text-muted);
+    line-height: 1.6;
+}
+
+.glass-gov-privacy-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--glass-gov-space-xs);
+    margin: 0 0 0.625rem 0;
+    font-size: var(--glass-gov-font-size-base);
+    font-weight: 600;
+    color: var(--glass-gov-primary);
+}
+
+.glass-gov-icon {
+    flex-shrink: 0;
+}
+
+.glass-gov-privacy p {
+    margin: 0.625rem 0 0 0;
+}
+
+.glass-gov-privacy a {
+    color: var(--glass-gov-accent);
+    text-decoration: none;
+}
+
+.glass-gov-privacy a:hover {
+    text-decoration: underline;
+}
+
+.glass-gov-privacy a:focus-visible {
+    outline: 2px solid var(--glass-gov-focus);
+    outline-offset: 2px;
+}
+
+/* ============================================
+   ERROR MESSAGES
+   ============================================ */
+
+.glass-gov-error {
+    padding: var(--glass-gov-space-md);
+    margin: 0.625rem 0;
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid var(--glass-gov-error);
+    border-radius: var(--glass-gov-radius-sm);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 48rem) {
+    .glass-gov-district-lookup {
+        padding: var(--glass-gov-space-sm);
+    }
+    
+    .glass-gov-form {
+        flex-direction: column;
+    }
+    
+    .glass-gov-field {
+        min-width: 100%;
+    }
+    
+    .glass-gov-button {
+        width: 100%;
+    }
+    
+    .glass-gov-map.leaflet-container {
+        height: 25rem;
+    }
+    
+    .glass-gov-toggles {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 30rem) {
+    .glass-gov-map {
+        min-height: 18.75rem;
+    }
+    
+    .glass-gov-map.leaflet-container {
+        height: 18.75rem;
+    }
+}
+
+/* ============================================
+   PRINT
+   ============================================ */
+
+@media print {
+    .glass-gov-search,
+    .glass-gov-controls,
+    .glass-gov-privacy,
+    .glass-gov-skip-link {
+        display: none !important;
+    }
+    
+    .glass-gov-district-lookup .leaflet-control-container {
+        display: none !important;
+    }
+    
+    .glass-gov-map-wrapper {
+        page-break-inside: avoid;
+        border: 1px solid #000;
+    }
+    
+    .glass-gov-results {
+        page-break-before: always;
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .glass-gov-district-item {
+        page-break-inside: avoid;
+    }
+    
+    .glass-gov-district-item a[href]::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+    }
+}
+
+/* ============================================
+   HIGH CONTRAST
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    .glass-gov-input,
+    .glass-gov-toggle,
+    .glass-gov-map-wrapper,
+    .glass-gov-results {
+        border-width: 3px;
+    }
+    
+    .glass-gov-button--primary {
+        border: 3px solid white;
+    }
+    
+    .glass-gov-district-item {
+        border-left-width: 6px;
+    }
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .glass-gov-district-lookup *,
+    .glass-gov-district-lookup *::before,
+    .glass-gov-district-lookup *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ============================================
+   FOCUS VISIBLE
+   ============================================ */
+
+@supports selector(:focus-visible) {
+    .glass-gov-input:focus:not(:focus-visible),
+    .glass-gov-button:focus:not(:focus-visible),
+    .glass-gov-toggle input:focus:not(:focus-visible) {
+        outline: none;
+        box-shadow: none;
+        border-color: var(--glass-gov-border);
+    }
+}
+
+/* ============================================
+   DARK MODE (OPTIONAL)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+    .glass-gov-district-lookup {
+        --glass-gov-primary: #3b82f6;
+        --glass-gov-secondary: #10b981;
+        --glass-gov-light: #1e293b;
+        --glass-gov-border: #475569;
+        --glass-gov-text: #e2e8f0;
+        --glass-gov-text-muted: #cbd5e1;
+    }
+    
+    .glass-gov-district-lookup {
+        background: #0f172a;
+    }
+    
+    .glass-gov-search,
+    .glass-gov-controls,
+    .glass-gov-results,
+    .glass-gov-toggle {
+        background: #1e293b;
+    }
+    
+    .glass-gov-input {
+        background: #334155;
+        color: var(--glass-gov-text);
+    }
+    
+    .glass-gov-district-item {
+        background: #334155;
+    }
+    
+    .glass-gov-privacy {
+        background: #1e293b;
+    }
+    
+    .glass-gov-map-wrapper {
+        background: #1e293b;
+    }
+}

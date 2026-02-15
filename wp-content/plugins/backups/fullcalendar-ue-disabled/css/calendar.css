@@ -1,0 +1,835 @@
+/**
+ * FullCalendar Events - Custom Styles v2.0
+ * 
+ * Modern glassmorphism design inspired by civic tech and government portals
+ * Features: translucent glass effects, professional authority, accessible contrast
+ * Optimized for: democratic participation, government transparency, community engagement
+ */
+
+/* ==========================================
+   CSS Variables - Government Design System
+   ========================================== */
+
+:root {
+    /* Primary Colors - Authority & Trust */
+    --fce-primary: #1e40af;        /* Deep Blue - Government authority */
+    --fce-primary-light: #3b82f6;  /* Bright Blue - Interactive elements */
+    --fce-primary-dark: #1e3a8a;   /* Navy - Headers */
+    
+    /* Secondary Colors - Civic Engagement */
+    --fce-secondary: #059669;      /* Green - Growth, sustainability */
+    --fce-accent: #dc2626;         /* Red - Urgent/Important */
+    --fce-info: #0891b2;          /* Cyan - Information */
+    --fce-warning: #f59e0b;       /* Amber - Warnings */
+    
+    /* Neutral Colors */
+    --fce-white: #ffffff;
+    --fce-gray-50: #f9fafb;
+    --fce-gray-100: #f3f4f6;
+    --fce-gray-200: #e5e7eb;
+    --fce-gray-300: #d1d5db;
+    --fce-gray-400: #9ca3af;
+    --fce-gray-500: #6b7280;
+    --fce-gray-600: #4b5563;
+    --fce-gray-700: #374151;
+    --fce-gray-800: #1f2937;
+    --fce-gray-900: #111827;
+    
+    /* Glass Effect Variables */
+    --fce-glass-bg: rgba(255, 255, 255, 0.85);
+    --fce-glass-bg-dark: rgba(30, 64, 175, 0.08);
+    --fce-glass-border: rgba(255, 255, 255, 0.3);
+    --fce-glass-shadow: 0 8px 32px rgba(30, 64, 175, 0.12);
+    --fce-glass-blur: 12px;
+    
+    /* Typography - Professional Sans-Serif */
+    --fce-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --fce-font-size-base: 0.9375rem; /* 15px */
+    --fce-font-size-sm: 0.875rem;    /* 14px */
+    --fce-font-size-lg: 1.125rem;    /* 18px */
+    --fce-font-size-xl: 1.5rem;      /* 24px */
+    
+    /* Spacing */
+    --fce-spacing-xs: 0.25rem;
+    --fce-spacing-sm: 0.5rem;
+    --fce-spacing-md: 1rem;
+    --fce-spacing-lg: 1.5rem;
+    --fce-spacing-xl: 2rem;
+    
+    /* Border Radius */
+    --fce-radius-sm: 6px;
+    --fce-radius-md: 12px;
+    --fce-radius-lg: 16px;
+    --fce-radius-full: 9999px;
+    
+    /* Transitions */
+    --fce-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   Container & Background
+   ========================================== */
+
+.fullcalendar-events-container {
+    max-width: 1400px;
+    margin: var(--fce-spacing-xl) auto;
+    padding: 0 var(--fce-spacing-md);
+    position: relative;
+}
+
+/* Subtle background gradient for depth */
+.fullcalendar-events-container::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 400px;
+    background: radial-gradient(ellipse at top, rgba(30, 64, 175, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+#fullcalendar {
+    background: var(--fce-glass-bg);
+    backdrop-filter: blur(var(--fce-glass-blur));
+    -webkit-backdrop-filter: blur(var(--fce-glass-blur));
+    border: 1px solid var(--fce-glass-border);
+    border-radius: var(--fce-radius-lg);
+    box-shadow: var(--fce-glass-shadow);
+    padding: var(--fce-spacing-xl);
+    position: relative;
+    z-index: 1;
+    font-family: var(--fce-font-family);
+}
+
+/* Subtle inner glow for glass effect */
+#fullcalendar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5) 50%, transparent);
+    border-radius: var(--fce-radius-lg) var(--fce-radius-lg) 0 0;
+}
+
+/* ==========================================
+   Loading State
+   ========================================== */
+
+.fc-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--fce-glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: var(--fce-spacing-xl) 3rem;
+    border-radius: var(--fce-radius-md);
+    border: 1px solid var(--fce-glass-border);
+    box-shadow: 0 12px 40px rgba(30, 64, 175, 0.2);
+    z-index: 1000;
+    display: none;
+    font-size: var(--fce-font-size-base);
+    font-weight: 500;
+    color: var(--fce-gray-700);
+}
+
+.fc-loading::after {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin: var(--fce-spacing-md) auto 0;
+    border: 3px solid var(--fce-gray-200);
+    border-top: 3px solid var(--fce-primary);
+    border-radius: 50%;
+    animation: spin 0.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================
+   Error State
+   ========================================== */
+
+.fc-error {
+    padding: var(--fce-spacing-lg);
+    background: rgba(254, 242, 242, 0.95);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--fce-accent);
+    border-radius: var(--fce-radius-md);
+    color: #991b1b;
+    text-align: center;
+    margin: var(--fce-spacing-md) 0;
+    font-weight: 500;
+}
+
+/* ==========================================
+   Screen Reader Only Content
+   ========================================== */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ==========================================
+   Calendar Header & Toolbar
+   ========================================== */
+
+.fc .fc-toolbar {
+    flex-wrap: wrap;
+    gap: var(--fce-spacing-md);
+    margin-bottom: var(--fce-spacing-xl);
+    padding-bottom: var(--fce-spacing-lg);
+    border-bottom: 2px solid var(--fce-gray-200);
+}
+
+.fc .fc-toolbar-title {
+    font-size: var(--fce-font-size-xl);
+    font-weight: 700;
+    color: var(--fce-primary-dark);
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+/* Glass-style Buttons */
+.fc .fc-button {
+    background: var(--fce-glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(30, 64, 175, 0.2);
+    border-radius: var(--fce-radius-sm);
+    padding: 0.625rem 1.25rem;
+    font-size: var(--fce-font-size-sm);
+    font-weight: 600;
+    color: var(--fce-primary);
+    text-transform: capitalize;
+    transition: var(--fce-transition);
+    box-shadow: 0 2px 8px rgba(30, 64, 175, 0.08);
+}
+
+.fc .fc-button:hover,
+.fc .fc-button:focus {
+    background: rgba(30, 64, 175, 0.12);
+    border-color: var(--fce-primary);
+    color: var(--fce-primary-dark);
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.16);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.fc .fc-button:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.5);
+    outline-offset: 2px;
+}
+
+.fc .fc-button:active {
+    background: rgba(30, 64, 175, 0.18);
+    transform: translateY(0);
+}
+
+.fc .fc-button-primary:disabled {
+    background: var(--fce-gray-100);
+    border-color: var(--fce-gray-300);
+    color: var(--fce-gray-400);
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+.fc .fc-button-active {
+    background: var(--fce-primary) !important;
+    border-color: var(--fce-primary-dark) !important;
+    color: var(--fce-white) !important;
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3) !important;
+}
+
+/* ==========================================
+   Calendar Grid
+   ========================================== */
+
+.fc .fc-daygrid-day {
+    transition: background-color 0.2s ease;
+    position: relative;
+}
+
+.fc .fc-daygrid-day:hover {
+    background-color: rgba(30, 64, 175, 0.04);
+}
+
+.fc .fc-daygrid-day-number {
+    padding: var(--fce-spacing-sm);
+    font-weight: 600;
+    font-size: var(--fce-font-size-sm);
+    color: var(--fce-gray-700);
+}
+
+/* Today highlighting with glass effect */
+.fc .fc-day-today {
+    background-color: rgba(30, 64, 175, 0.06) !important;
+    position: relative;
+}
+
+.fc .fc-day-today::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.fc .fc-day-today .fc-daygrid-day-number {
+    background: linear-gradient(135deg, var(--fce-primary) 0%, var(--fce-primary-light) 100%);
+    color: var(--fce-white);
+    border-radius: var(--fce-radius-full);
+    width: 2.25rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+    font-weight: 700;
+}
+
+.fc .fc-col-header-cell {
+    padding: var(--fce-spacing-md) var(--fce-spacing-sm);
+    background: var(--fce-glass-bg-dark);
+    backdrop-filter: blur(8px);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8125rem; /* 13px */
+    letter-spacing: 0.05em;
+    color: var(--fce-primary-dark);
+    border-bottom: 2px solid rgba(30, 64, 175, 0.15);
+}
+
+.fc .fc-col-header-cell:first-child {
+    border-radius: var(--fce-radius-sm) 0 0 0;
+}
+
+.fc .fc-col-header-cell:last-child {
+    border-radius: 0 var(--fce-radius-sm) 0 0;
+}
+
+/* ==========================================
+   Events - Glass Morphism Style
+   ========================================== */
+
+.fc-event {
+    border: none !important;
+    border-radius: var(--fce-radius-sm);
+    padding: 0.375rem 0.625rem;
+    margin: 2px 0;
+    cursor: pointer;
+    transition: var(--fce-transition);
+    font-size: var(--fce-font-size-sm);
+    font-weight: 500;
+    position: relative;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-left: 3px solid currentColor !important;
+}
+
+/* Glass effect overlay */
+.fc-event::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+    border-radius: var(--fce-radius-sm);
+    pointer-events: none;
+}
+
+.fc-event:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+}
+
+.fc-event:focus,
+.fc-event:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.5);
+    outline-offset: 2px;
+    z-index: 100;
+}
+
+.fc-event-title {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+}
+
+.fc-event-time {
+    font-size: 0.8125rem;
+    opacity: 0.9;
+    font-weight: 500;
+}
+
+/* ==========================================
+   Event Tooltip - Glass Design
+   ========================================== */
+
+.fc-event-tooltip {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--fce-white);
+    padding: var(--fce-spacing-md) var(--fce-spacing-lg);
+    border-radius: var(--fce-radius-md);
+    font-size: var(--fce-font-size-sm);
+    line-height: 1.6;
+    z-index: 1000;
+    min-width: 220px;
+    max-width: 320px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: none;
+    margin-top: 4px;
+}
+
+/* Tooltip arrow with glass effect */
+.fc-event-tooltip::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-bottom-color: rgba(17, 24, 39, 0.95);
+}
+
+.fc-event-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 1px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 7px solid transparent;
+    border-bottom-color: rgba(17, 24, 39, 0.95);
+}
+
+.fc-event:hover .fc-event-tooltip,
+.fc-event:focus .fc-event-tooltip {
+    display: block;
+    animation: tooltipFadeIn 0.2s ease;
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* ==========================================
+   More Link
+   ========================================== */
+
+.fc .fc-daygrid-more-link {
+    color: var(--fce-primary);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    text-decoration: none;
+    padding: var(--fce-spacing-xs) var(--fce-spacing-sm);
+    border-radius: var(--fce-radius-sm);
+    transition: var(--fce-transition);
+    background: rgba(30, 64, 175, 0.05);
+}
+
+.fc .fc-daygrid-more-link:hover,
+.fc .fc-daygrid-more-link:focus {
+    background: rgba(30, 64, 175, 0.12);
+    color: var(--fce-primary-dark);
+    outline: none;
+}
+
+.fc .fc-daygrid-more-link:focus-visible {
+    outline: 2px solid var(--fce-primary);
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   Popover for "More" Events - Glass Style
+   ========================================== */
+
+.fc .fc-popover {
+    background: var(--fce-glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--fce-glass-border);
+    border-radius: var(--fce-radius-md);
+    box-shadow: 0 12px 40px rgba(30, 64, 175, 0.2);
+}
+
+.fc .fc-popover-header {
+    background: rgba(30, 64, 175, 0.08);
+    backdrop-filter: blur(8px);
+    padding: var(--fce-spacing-md) var(--fce-spacing-lg);
+    font-weight: 700;
+    font-size: var(--fce-font-size-sm);
+    color: var(--fce-primary-dark);
+    border-bottom: 1px solid rgba(30, 64, 175, 0.15);
+    border-radius: var(--fce-radius-md) var(--fce-radius-md) 0 0;
+}
+
+.fc .fc-popover-body {
+    padding: var(--fce-spacing-sm);
+}
+
+/* ==========================================
+   Time Grid View (Week/Day)
+   ========================================== */
+
+.fc .fc-timegrid-slot {
+    height: 3rem;
+}
+
+.fc .fc-timegrid-slot-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--fce-gray-600);
+}
+
+.fc .fc-timegrid-event {
+    border-radius: var(--fce-radius-sm);
+    padding: var(--fce-spacing-xs) var(--fce-spacing-sm);
+}
+
+.fc .fc-timegrid-event .fc-event-main {
+    padding: var(--fce-spacing-xs);
+}
+
+/* Current time indicator with glass effect */
+.fc .fc-timegrid-now-indicator-line {
+    border-color: var(--fce-accent);
+    border-width: 2px;
+    box-shadow: 0 0 8px rgba(220, 38, 38, 0.3);
+}
+
+.fc .fc-timegrid-now-indicator-arrow {
+    border-color: var(--fce-accent);
+    border-width: 6px;
+}
+
+/* ==========================================
+   Responsive Design
+   ========================================== */
+
+@media (max-width: 768px) {
+    .fullcalendar-events-container {
+        padding: 0 var(--fce-spacing-sm);
+        margin: var(--fce-spacing-md) auto;
+    }
+    
+    #fullcalendar {
+        padding: var(--fce-spacing-md);
+        border-radius: var(--fce-radius-md);
+    }
+    
+    .fc .fc-toolbar {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--fce-spacing-sm);
+    }
+    
+    .fc .fc-toolbar-title {
+        font-size: 1.25rem;
+        margin-bottom: var(--fce-spacing-sm);
+    }
+    
+    .fc .fc-button {
+        font-size: 0.8125rem;
+        padding: 0.5rem var(--fce-spacing-md);
+    }
+    
+    .fc .fc-col-header-cell {
+        font-size: 0.75rem;
+        padding: var(--fce-spacing-sm) var(--fce-spacing-xs);
+    }
+    
+    .fc-event {
+        font-size: 0.8125rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    .fc-event-tooltip {
+        min-width: 180px;
+        max-width: 280px;
+        font-size: 0.8125rem;
+        padding: var(--fce-spacing-sm) var(--fce-spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .fc .fc-toolbar-title {
+        font-size: 1.125rem;
+    }
+    
+    .fc .fc-button {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.875rem;
+    }
+    
+    /* Stack view buttons vertically on very small screens */
+    .fc .fc-toolbar-chunk:last-child .fc-button-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        width: 100%;
+    }
+    
+    .fc .fc-toolbar-chunk:last-child .fc-button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   Print Styles
+   ========================================== */
+
+@media print {
+    #fullcalendar {
+        box-shadow: none;
+        border: 2px solid var(--fce-gray-300);
+        background: var(--fce-white);
+    }
+    
+    .fc .fc-toolbar {
+        display: none;
+    }
+    
+    .fc-event {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+    
+    .fc-event-tooltip {
+        display: none !important;
+    }
+    
+    .fc .fc-button {
+        display: none;
+    }
+}
+
+/* ==========================================
+   High Contrast Mode Support
+   ========================================== */
+
+@media (prefers-contrast: high) {
+    #fullcalendar {
+        border: 2px solid currentColor;
+        background: var(--fce-white);
+    }
+    
+    .fc .fc-button {
+        border: 2px solid currentColor;
+        background: var(--fce-white);
+    }
+    
+    .fc-event {
+        border: 2px solid currentColor !important;
+    }
+    
+    .fc .fc-day-today {
+        border: 3px solid currentColor;
+    }
+    
+    .fc .fc-day-today .fc-daygrid-day-number {
+        background: currentColor;
+        border: 2px solid var(--fce-white);
+    }
+}
+
+/* ==========================================
+   Reduced Motion Support
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .fc-event:hover {
+        transform: none;
+    }
+    
+    .fc .fc-button:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   Dark Mode Support
+   ========================================== */
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fce-glass-bg: rgba(17, 24, 39, 0.85);
+        --fce-glass-bg-dark: rgba(30, 64, 175, 0.15);
+        --fce-glass-border: rgba(255, 255, 255, 0.1);
+        --fce-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+    
+    #fullcalendar {
+        background: var(--fce-glass-bg);
+        color: var(--fce-gray-100);
+    }
+    
+    .fc .fc-toolbar-title {
+        color: var(--fce-gray-100);
+    }
+    
+    .fc .fc-button {
+        background: rgba(59, 130, 246, 0.15);
+        border-color: rgba(59, 130, 246, 0.3);
+        color: #93c5fd;
+    }
+    
+    .fc .fc-button:hover,
+    .fc .fc-button:focus {
+        background: rgba(59, 130, 246, 0.25);
+        border-color: #3b82f6;
+        color: #bfdbfe;
+    }
+    
+    .fc .fc-col-header-cell {
+        background: rgba(30, 64, 175, 0.2);
+        color: var(--fce-gray-200);
+    }
+    
+    .fc .fc-daygrid-day-number {
+        color: var(--fce-gray-300);
+    }
+    
+    .fc .fc-day-today {
+        background-color: rgba(30, 64, 175, 0.2) !important;
+    }
+    
+    .fc .fc-daygrid-day:hover {
+        background-color: rgba(30, 64, 175, 0.12);
+    }
+    
+    .fc .fc-popover {
+        background: rgba(17, 24, 39, 0.95);
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+    
+    .fc .fc-popover-header {
+        background: rgba(30, 64, 175, 0.2);
+        color: var(--fce-gray-200);
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .fc-loading {
+        background: rgba(17, 24, 39, 0.95);
+        color: var(--fce-gray-200);
+    }
+}
+
+/* ==========================================
+   Custom Scrollbar (Optional Enhancement)
+   ========================================== */
+
+.fc-scroller::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.fc-scroller::-webkit-scrollbar-track {
+    background: rgba(30, 64, 175, 0.05);
+    border-radius: 4px;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb {
+    background: rgba(30, 64, 175, 0.3);
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb:hover {
+    background: rgba(30, 64, 175, 0.5);
+}
+
+/* ==========================================
+   Animation Enhancements
+   ========================================== */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#fullcalendar {
+    animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   Accessibility - Focus Ring Enhancement
+   ========================================== */
+
+.fc *:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.5);
+    outline-offset: 2px;
+    transition: outline 0.2s;
+}
+
+/* ==========================================
+   Government Branding Badge (Optional)
+   ========================================== */
+
+.fullcalendar-events-container::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: 0;
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--fce-primary) 0%, var(--fce-secondary) 100%);
+    border-radius: 2px;
+    opacity: 0.6;
+}

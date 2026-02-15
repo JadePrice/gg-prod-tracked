@@ -1,0 +1,405 @@
+/* Library Core Admin Styles */
+
+/* ============================================================================
+   COMMON STYLES
+   ============================================================================ */
+
+.lc-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.lc-card h2,
+.lc-card h3 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.lc-card h2 {
+    font-size: 1.3em;
+}
+
+.lc-card h3 {
+    font-size: 1.1em;
+}
+
+/* ============================================================================
+   DASHBOARD
+   ============================================================================ */
+
+.lc-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.lc-stat-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.lc-stat-card:hover {
+    border-color: #2271b1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.lc-stat-icon {
+    background: #f0f6fc;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lc-stat-icon .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    color: #2271b1;
+}
+
+.lc-stat-content {
+    flex: 1;
+}
+
+.lc-stat-content h3 {
+    margin: 0 0 5px 0;
+    color: #1d2327;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lc-stat-number {
+    font-size: 2em;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: #2271b1;
+    line-height: 1;
+}
+
+.lc-stat-desc {
+    color: #646970;
+    margin: 0;
+    font-size: 13px;
+}
+
+.lc-quick-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.lc-quick-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ============================================================================
+   TOOLS PAGE
+   ============================================================================ */
+
+.lc-tools-grid {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 1024px) {
+    .lc-tools-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.lc-tools-sidebar .lc-card {
+    margin-bottom: 20px;
+}
+
+.lc-tips {
+    margin: 0;
+    padding-left: 1.5em;
+}
+
+.lc-tips li {
+    margin-bottom: 8px;
+    color: #50575e;
+}
+
+.lc-tips li:last-child {
+    margin-bottom: 0;
+}
+
+.lc-sysinfo {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lc-sysinfo th,
+.lc-sysinfo td {
+    padding: 5px 0;
+    vertical-align: top;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.lc-sysinfo th {
+    font-weight: 500;
+    color: #50575e;
+    width: 40%;
+}
+
+.lc-sysinfo tr:last-child th,
+.lc-sysinfo tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================================================
+   STATUS BADGES
+   ============================================================================ */
+
+.lc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lc-badge .dashicons {
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+}
+
+.lc-badge-success {
+    background: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #badbcc;
+}
+
+.lc-badge-warning {
+    background: #fff3cd;
+    color: #664d03;
+    border: 1px solid #ffecb5;
+}
+
+.lc-badge-error {
+    background: #f8d7da;
+    color: #842029;
+    border: 1px solid #f5c2c7;
+}
+
+/* ============================================================================
+   TABLES
+   ============================================================================ */
+
+.lc-table-responsive {
+    overflow-x: auto;
+    margin-bottom: 15px;
+}
+
+.lc-status-table,
+.lc-tables-table,
+.lc-logs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+.lc-status-table th,
+.lc-tables-table th,
+.lc-logs-table th {
+    font-weight: 600;
+    text-align: left;
+    padding: 8px;
+    border-bottom: 2px solid #f0f0f1;
+    background: #f6f7f7;
+}
+
+.lc-status-table td,
+.lc-tables-table td,
+.lc-logs-table td {
+    padding: 8px;
+    border-bottom: 1px solid #f0f0f1;
+    vertical-align: top;
+}
+
+.lc-status-table tbody tr:nth-child(odd),
+.lc-tables-table tbody tr:nth-child(odd),
+.lc-logs-table tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+.lc-status-table tbody tr:hover,
+.lc-tables-table tbody tr:hover,
+.lc-logs-table tbody tr:hover {
+    background-color: #f0f6ff;
+}
+
+.lc-status-table th {
+    width: 200px;
+}
+
+.lc-tables-table code {
+    font-size: 12px;
+    background: #f6f7f7;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+/* ============================================================================
+   LOGS
+   ============================================================================ */
+
+.lc-log-time {
+    white-space: nowrap;
+    font-family: monospace;
+    font-size: 12px;
+    color: #50575e;
+}
+
+.lc-log-category {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    background: #f0f0f1;
+    color: #50575e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lc-log-error,
+.lc-log-critical {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.lc-log-warning {
+    background: #fff3cd;
+    color: #664d03;
+}
+
+.lc-log-system,
+.lc-log-info {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.lc-log-success {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.lc-log-message {
+    word-break: break-word;
+}
+
+.lc-log-toggle {
+    margin-left: 5px;
+    font-size: 12px;
+}
+
+.lc-log-details {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f6f7f7;
+    border-radius: 3px;
+    border-left: 3px solid #2271b1;
+}
+
+.lc-log-details pre {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* ============================================================================
+   FORMS
+   ============================================================================ */
+
+.lc-tools-form {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f1;
+}
+
+.lc-tools-form .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.lc-tools-form .description {
+    display: block;
+    margin-top: 5px;
+    color: #646970;
+    font-size: 13px;
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 782px) {
+    .lc-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .lc-stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .lc-stat-icon {
+        margin: 0 auto;
+    }
+    
+    .lc-quick-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .lc-quick-actions .button {
+        justify-content: center;
+    }
+    
+    .lc-table-responsive {
+        border: 1px solid #ccd0d4;
+    }
+    
+    .lc-status-table,
+    .lc-tables-table,
+    .lc-logs-table {
+        display: block;
+        min-width: 600px;
+    }
+}

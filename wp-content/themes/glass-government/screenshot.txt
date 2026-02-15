@@ -1,0 +1,12 @@
+SCREENSHOT PLACEHOLDER
+
+To add a screenshot for your theme:
+1. Create a screenshot.png file (1200 x 900 pixels recommended)
+2. Place it in the root of the theme directory (kadence-child/)
+3. The screenshot will appear in WordPress Admin → Appearance → Themes
+
+Recommended specifications:
+- Format: PNG or JPG
+- Dimensions: 1200 x 900 pixels (4:3 ratio)
+- File size: Under 1MB
+- Shows the homepage or main design elements

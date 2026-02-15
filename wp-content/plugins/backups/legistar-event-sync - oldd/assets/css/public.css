@@ -1,0 +1,428 @@
+/**
+ * Legistar Sync Public Styles
+ *
+ * @package Legistar_Sync
+ */
+
+/* ==================== LAYOUT ==================== */
+.legistar-events-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.legistar-events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+/* ==================== EVENT CARDS ==================== */
+.legistar-event-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.legistar-event-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.legistar-event-card:focus-within {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+/* ==================== HEADER ==================== */
+.legistar-event-header {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.legistar-event-title {
+    margin: 0 0 10px 0;
+    font-size: 1.25em;
+    line-height: 1.3;
+}
+
+.legistar-event-title a {
+    color: #2271b1;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.legistar-event-title a:hover,
+.legistar-event-title a:focus {
+    color: #135e96;
+    text-decoration: underline;
+}
+
+/* ==================== BADGES ==================== */
+.legistar-event-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.legistar-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85em;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.legistar-meeting-type-badge {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.legistar-jurisdiction-badge {
+    background: #e1f0fa;
+    color: #0c5460;
+}
+
+.legistar-jurisdiction-madison {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.legistar-jurisdiction-dane {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.legistar-virtual-badge,
+.legistar-hybrid-badge {
+    background: #d4edda;
+    color: #155724;
+}
+
+.legistar-virtual-badge {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+/* ==================== METADATA ==================== */
+.legistar-event-meta {
+    margin: 15px 0;
+    padding: 10px 0;
+}
+
+.legistar-event-meta > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    color: #666;
+    font-size: 0.95em;
+}
+
+.legistar-event-meta .dashicons {
+    color: #2271b1;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.legistar-meta-label {
+    font-weight: 600;
+    color: #333;
+}
+
+/* ==================== EXCERPT ==================== */
+.legistar-event-excerpt {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f9f9f9;
+    border-left: 3px solid #2271b1;
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #666;
+}
+
+.legistar-event-excerpt p {
+    margin: 0 0 10px 0;
+}
+
+.legistar-event-excerpt p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==================== ACTIONS ==================== */
+.legistar-event-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.legistar-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.legistar-button .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.legistar-button-primary {
+    background: #2271b1;
+    color: #fff;
+}
+
+.legistar-button-primary:hover,
+.legistar-button-primary:focus {
+    background: #135e96;
+    color: #fff;
+}
+
+.legistar-button-secondary {
+    background: #46b450;
+    color: #fff;
+}
+
+.legistar-button-secondary:hover,
+.legistar-button-secondary:focus {
+    background: #399644;
+    color: #fff;
+}
+
+.legistar-button-link {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.legistar-button-link:hover,
+.legistar-button-link:focus {
+    background: #e0e0e0;
+    color: #000;
+}
+
+.legistar-button:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+/* ==================== FILTERS ==================== */
+.legistar-filters {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+}
+
+.legistar-filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.legistar-filter-form label {
+    font-weight: 600;
+    color: #333;
+}
+
+.legistar-filter-form select {
+    padding: 6px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+/* ==================== ERROR & NO EVENTS ==================== */
+.legistar-error,
+.legistar-no-events {
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.legistar-error {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.legistar-no-events {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+}
+
+/* ==================== VIRTUAL/HYBRID INDICATORS ==================== */
+.legistar-virtual .legistar-event-header {
+    border-left: 4px solid #0c5460;
+    padding-left: 15px;
+}
+
+.legistar-hybrid .legistar-event-header {
+    border-left: 4px solid #155724;
+    padding-left: 15px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media screen and (max-width: 768px) {
+    .legistar-events-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .legistar-event-card {
+        padding: 15px;
+    }
+    
+    .legistar-event-title {
+        font-size: 1.1em;
+    }
+    
+    .legistar-event-actions {
+        flex-direction: column;
+    }
+    
+    .legistar-button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .legistar-filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .legistar-filter-form select,
+    .legistar-filter-form button {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .legistar-event-badges {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .legistar-event-meta > div {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+    .legistar-event-card {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .legistar-button {
+        display: none;
+    }
+    
+    .legistar-filters {
+        display: none;
+    }
+    
+    .legistar-event-title a {
+        color: #000;
+        text-decoration: none;
+    }
+    
+    .legistar-event-title a::after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
+}
+
+/* ==================== HIGH CONTRAST MODE ==================== */
+@media (prefers-contrast: high) {
+    .legistar-event-card {
+        border: 2px solid #000;
+    }
+    
+    .legistar-badge {
+        border: 1px solid currentColor;
+    }
+    
+    .legistar-button {
+        border: 2px solid currentColor;
+    }
+}
+
+/* ==================== REDUCED MOTION ==================== */
+@media (prefers-reduced-motion: reduce) {
+    .legistar-event-card,
+    .legistar-button {
+        transition: none;
+    }
+    
+    .legistar-event-card:hover {
+        transform: none;
+    }
+}
+
+/* ==================== DARK MODE SUPPORT ==================== */
+@media (prefers-color-scheme: dark) {
+    .legistar-event-card {
+        background: #1e1e1e;
+        border-color: #3c3c3c;
+        color: #e0e0e0;
+    }
+    
+    .legistar-event-title a {
+        color: #4a9eff;
+    }
+    
+    .legistar-event-title a:hover {
+        color: #6fb1ff;
+    }
+    
+    .legistar-event-meta > div {
+        color: #b0b0b0;
+    }
+    
+    .legistar-meta-label {
+        color: #e0e0e0;
+    }
+    
+    .legistar-event-excerpt {
+        background: #2d2d2d;
+        border-left-color: #4a9eff;
+        color: #b0b0b0;
+    }
+    
+    .legistar-filters {
+        background: #2d2d2d;
+        border-color: #3c3c3c;
+    }
+    
+    .legistar-filter-form select {
+        background: #1e1e1e;
+        border-color: #3c3c3c;
+        color: #e0e0e0;
+    }
+}
